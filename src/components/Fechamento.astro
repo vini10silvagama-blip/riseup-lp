@@ -10,6 +10,8 @@ interface Props {
     titulo: TituloDestaque;
     texto?: string;
     botao: { texto: string; href: string };
+    // Opcional: linha discreta abaixo do botão (pergunta + link sublinhado)
+    linkDiscreto?: { pergunta: string; texto: string; href: string };
   };
   // Espaço acima do bloco: necessário quando a seção anterior não deixa respiro (ex.: fundo cinza)
   espacoTopo?: boolean;
@@ -28,6 +30,16 @@ const { conteudo: c, espacoTopo = false } = Astro.props;
       </h2>
       {c.texto && <p class="max-w-[560px] text-base leading-[1.55] text-cinza-escuro-texto md:text-lg">{c.texto}</p>}
       <Botao href={c.botao.href} class="mt-2 w-full shadow-[0_6px_18px_rgba(41,217,213,0.28)]! sm:w-auto">{c.botao.texto}</Botao>
+      {
+        c.linkDiscreto && (
+          <p class="text-sm text-cinza-escuro-texto">
+            {c.linkDiscreto.pergunta}{' '}
+            <a href={c.linkDiscreto.href} class="inline-flex min-h-11 items-center font-semibold text-branco underline decoration-ciano decoration-[1.5px] underline-offset-[5px] transition-colors hover:text-ciano">
+              {c.linkDiscreto.texto}
+            </a>
+          </p>
+        )
+      }
     </div>
   </div>
 </section>

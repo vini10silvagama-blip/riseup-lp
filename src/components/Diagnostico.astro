@@ -2,6 +2,7 @@
 // Diagnóstico + formulário em 2 etapas — usado só na página /diagnostico
 // ATENÇÃO: o formulário é só visual. Nada é enviado até os sócios definirem o destino.
 import type { paginaDiagnostico } from '../content/conteudo';
+import Botao from './ui/Botao.astro';
 import Icone from './ui/Icone.astro';
 
 const campo =
@@ -152,7 +153,18 @@ const { formulario: f } = c;
           <Icone nome="check" class="size-7" espessura={2.6} />
         </span>
         <p class="font-titulo text-[22px] font-medium">{f.confirmacaoTitulo}</p>
-        <p class="text-[15px] leading-normal text-cinza-texto">{f.confirmacaoTexto}</p>
+        <p class="max-w-[340px] text-[15px] leading-normal text-cinza-texto">{f.confirmacaoTexto}</p>
+        <!-- Próximo passo: conversa no WhatsApp com mensagem pronta, em nova aba -->
+        <Botao
+          href={f.confirmacaoBotao.href}
+          target="_blank"
+          rel="noopener"
+          aria-label={f.confirmacaoBotao.rotuloAcessivel}
+          shimmerAuto
+          class="mt-2 w-full shadow-[0_6px_18px_rgba(41,217,213,0.28)]! sm:w-auto"
+        >
+          {f.confirmacaoBotao.texto}
+        </Botao>
         <button type="button" id="botao-reiniciar" class="min-h-11 text-sm font-bold text-ciano-escuro hover:underline">
           {f.verDeNovo}
         </button>

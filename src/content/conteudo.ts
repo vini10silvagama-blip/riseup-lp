@@ -23,8 +23,8 @@ export const site = {
   descricao:
     'Ajudamos clínicas independentes de implante a parar de perder paciente entre o contato e a cadeira. Peça seu diagnóstico gratuito.',
   nomeMarca: 'Rise Up Odonto',
-  instagram: '@riseupodonto',
-  instagramUrl: 'https://www.instagram.com/riseupodonto/',
+  instagram: '@felipecostainc',
+  instagramUrl: 'https://www.instagram.com/felipecostainc/',
 };
 
 // Destinos dos links (âncoras das seções)
@@ -45,7 +45,7 @@ export const cabecalho = {
     { texto: 'Como funciona', href: links.comoFunciona },
     { texto: 'Perguntas', href: links.perguntas },
   ],
-  botao: { texto: 'Diagnóstico gratuito', href: links.diagnostico },
+  botao: { texto: 'Pedir diagnóstico', href: links.diagnostico },
   abrirMenu: 'Abrir menu',
   fecharMenu: 'Fechar menu',
 };
@@ -59,7 +59,7 @@ export const hero = {
   titulo: fraseCentral as TituloDestaque,
   subtitulo:
     'Sua clínica já recebe contatos. O problema é o paciente que se perde entre o contato e a cadeira.',
-  botaoPrincipal: { texto: 'Quero meu diagnóstico gratuito', href: links.diagnostico },
+  botaoPrincipal: { texto: 'Quero meu diagnóstico', href: links.diagnostico },
   notaBotao: 'Gratuito e sem compromisso.',
 };
 
@@ -69,12 +69,13 @@ export const hero = {
 export const problema = {
   sobretitulo: 'O problema',
   titulo: 'Depender de indicação não é estratégia. É risco.',
-  subtitulo: 'E quando o contato chega, um processo comercial quebrado deixa o paciente escapar.',
+  subtitulo:
+    'Você é bom no que faz. Então por que a clínica não cresce com constância? Porque o paciente chega e escapa no meio do caminho: ninguém responde rápido, ninguém acompanha.',
   link: { texto: 'Descobrir onde minha clínica perde', href: links.diagnostico },
   jornadaTitulo: 'Onde o paciente escapa',
   etapas: [
     { nome: 'Resposta lenta', texto: 'O paciente fala com outra clínica.' },
-    { nome: 'Preço sem investigar', texto: 'O valor chega antes da necessidade.' },
+    { nome: 'Preço sem investigar', texto: 'Passam o valor antes de entender o caso.' },
     { nome: 'Faltas', texto: 'Buracos na agenda.' },
     { nome: '“Vou pensar”', texto: 'Orçamento parado, sem ninguém acompanhar.' },
     { nome: 'Zero follow-up', texto: 'Pacientes e orçamentos antigos esquecidos.' },
@@ -86,13 +87,13 @@ export const problema = {
 // ---------------------------------------------------------------------
 export const guia = {
   sobretitulo: 'Quem está com você',
-  titulo: 'Sabemos como é frustrante ter uma ótima equipe técnica e não ter previsibilidade.',
+  titulo: 'A gente sabe como é frustrante ter uma equipe técnica ótima e não saber como o mês vai fechar.',
   texto:
-    'Franquias disputam o paciente pelo preço e o atendimento deixa contatos para trás. A qualidade da sua clínica não aparece no fim do mês. A Rise Up existe para mudar isso.',
+    'A franquia briga no preço, o atendimento deixa contato para trás e o paciente vai embora. Sua técnica é boa. Seu comercial precisa acompanhar.',
   autoridade: [
     'Especialização em inside sales para odontologia',
     'Conhecimento profundo do mercado odontológico',
-    'Resultados com clínicas que já trabalham com a gente',
+    'Foco em um só problema: o caminho entre o contato e a cadeira',
   ],
   socios: [
     // "foto" é o nome do arquivo em src/assets/socios/ (sem extensão)
@@ -128,7 +129,7 @@ export const comoFunciona = {
     },
     {
       nome: 'Implementação do sistema',
-      texto: 'Colocamos de pé, com a sua equipe, atendimento rápido, confirmações e acompanhamento de cada orçamento.',
+      texto: 'A gente instala com a sua equipe: resposta rápida, confirmação de avaliação e acompanhamento de cada orçamento.',
     },
     {
       nome: 'Previsibilidade',
@@ -147,23 +148,23 @@ export const comoFunciona = {
 // ---------------------------------------------------------------------
 export const paraQuem = {
   titulo: 'O que muda na sua vida de dono',
-  subtitulo: 'A diferença entre torcer pelo mês e saber como ele vai fechar.',
+  subtitulo: 'É a diferença entre torcer pro mês fechar e já saber como ele vai fechar.',
   sim: {
     titulo: 'Com sistema',
     itens: [
-      'O mês fecha com segurança, sem depender de sorte.',
-      'A equipe recebe em dia, sem aperto.',
-      'Você tem tempo para a família.',
-      'Sua clínica fica forte e vira referência no mercado.',
+      'Você fecha o mês sem frio na barriga.',
+      'Paga a equipe em dia, sem aperto.',
+      'Sobra tempo pra família.',
+      'A clínica vira referência na sua região.',
     ],
   },
   nao: {
     titulo: 'Sem sistema',
     itens: [
-      'Você continua refém de indicação.',
-      'Entra na guerra de preço com franquia.',
-      'A cadeira fica vazia e o orçamento, parado.',
-      'Você apaga incêndio em vez de dirigir a clínica.',
+      'Continua esperando indicação pra encher a agenda.',
+      'Briga no preço com a franquia da esquina.',
+      'Tem cadeira vazia e orçamento parado na gaveta.',
+      'Passa o dia apagando incêndio em vez de cuidar da clínica.',
     ],
   },
 };
@@ -173,8 +174,8 @@ export const paraQuem = {
 // ---------------------------------------------------------------------
 export const fechamento = {
   titulo: fraseCentral as TituloDestaque,
-  texto: 'O primeiro passo é o diagnóstico gratuito: mostramos onde sua clínica perde paciente e o que corrigir primeiro.',
-  botao: { texto: 'Quero meu diagnóstico gratuito', href: links.diagnostico },
+  texto: 'Comece descobrindo onde sua clínica está perdendo paciente.',
+  botao: { texto: 'Quero meu diagnóstico', href: links.diagnostico },
 };
 
 // ---------------------------------------------------------------------
@@ -190,7 +191,7 @@ export const faq = {
     },
     {
       q: 'Para quem é?',
-      a: 'Clínicas independentes, de porte médio ou grande, com implante como tratamento principal, dono na decisão e equipe de atendimento. O mesmo sistema vale para os outros tratamentos de alto ticket. Não atendemos franquias nem clínicas de convênio ou populares.',
+      a: 'Clínicas independentes, de porte médio ou grande, com implante como tratamento principal, equipe de atendimento e um dono que quer vender mais implantes. Atender convênio não impede: o sistema converte em implantes particulares os contatos que já chegam. Só não atendemos franquias.',
     },
     {
       q: 'Vocês fazem anúncios?',
@@ -202,7 +203,7 @@ export const faq = {
     },
     {
       q: 'Em quanto tempo a clínica fica mais previsível?',
-      a: 'Depende do ponto de partida. No diagnóstico, mostramos o que corrigir primeiro e em que ordem.',
+      a: 'Depende do ponto de partida da clínica. Os números são revisados com você toda semana, então você acompanha a evolução desde o início.',
     },
   ],
 };
@@ -222,9 +223,9 @@ const irParaFormulario = '#formulario';
 
 export const paginaDiagnostico = {
   seo: {
-    titulo: 'Diagnóstico gratuito — Rise Up Odonto',
+    titulo: 'Diagnóstico de vazamentos — Rise Up Odonto',
     descricao:
-      'Descubra onde sua clínica de implante perde paciente entre o contato e a cadeira. Em uma reunião, mostramos o vazamento e o que corrigir primeiro. Gratuito e sem compromisso.',
+      'Descubra onde sua clínica de implante perde paciente entre o contato e a cadeira. Em uma reunião, mapeamos o seu funil. Gratuito e sem compromisso.',
   },
 
   // 1. Topo simples: só logo e botão
@@ -240,8 +241,8 @@ export const paginaDiagnostico = {
       antes: 'Descubra onde sua clínica perde paciente ',
       destaque: 'entre o contato e a cadeira.',
     } as TituloDestaque,
-    subtitulo: 'Em uma reunião, mapeamos seu funil e mostramos onde está o vazamento e o que corrigir primeiro.',
-    botaoPrincipal: { texto: 'Quero meu diagnóstico gratuito', href: irParaFormulario },
+    subtitulo: 'Em uma reunião, mapeamos seu funil do contato ao orçamento e identificamos os pontos de vazamento.',
+    botaoPrincipal: { texto: 'Quero meu diagnóstico', href: irParaFormulario },
     notaBotao: 'Gratuito e sem compromisso.',
   },
 
@@ -249,7 +250,7 @@ export const paginaDiagnostico = {
   sinais: {
     sobretitulo: 'Sinais',
     titulo: 'Algum desses sinais acontece na sua clínica?',
-    subtitulo: 'Se a resposta é sim, o paciente está se perdendo entre o contato e a cadeira.',
+    subtitulo: 'Se você respondeu sim, tem paciente escapando entre o contato e a cadeira.',
     link: { texto: 'Quero descobrir onde perco', href: irParaFormulario },
     jornadaTitulo: 'Sinais de vazamento',
     etapas: [
@@ -263,7 +264,7 @@ export const paginaDiagnostico = {
   // 4. O que você recebe: o mapa de vazamentos (exemplos ilustrativos)
   recebe: {
     titulo: 'O que você recebe: o mapa de vazamentos em uma página',
-    subtitulo: 'Um retrato direto de onde o paciente se perde e por onde começar.',
+    subtitulo: 'Você enxerga onde o paciente se perde e por onde começar.',
     rotuloSolucao: 'No mapa',
     cards: [
       {
@@ -281,19 +282,19 @@ export const paginaDiagnostico = {
       {
         icone: 'mensagem',
         dor: '“Quanto está parado esperando decisão?”',
-        solucao: 'O dinheiro parado em orçamentos que ninguém está acompanhando.',
+        solucao: 'O valor parado em orçamentos sem acompanhamento.',
         ilustracao: { tipo: 'conversa', itens: ['Orçamento enviado', 'Sem retorno há 21 dias'] },
       },
       {
         icone: 'alvo',
         dor: '“Por onde eu começo?”',
-        solucao: 'Os 3 vazamentos prioritários, em ordem do que corrigir primeiro.',
+        solucao: 'Os 3 vazamentos prioritários, em ordem de impacto.',
         ilustracao: { tipo: 'acompanhamento', itens: ['1º', '2º', '3º'] },
       },
     ],
     manifesto: {
       antes: 'Exemplos ilustrativos. Não prometemos número de pacientes, avaliações ou faturamento. ',
-      destaque: 'Entregamos o mapa e o caminho.',
+      destaque: 'Você sai da reunião sabendo onde perde e o que corrigir primeiro.',
     } as TituloDestaque,
     botao: { texto: 'Quero meu mapa de vazamentos', href: irParaFormulario },
   },
@@ -304,15 +305,15 @@ export const paginaDiagnostico = {
     titulo: 'Três passos, sem complicação',
     etapas: [
       { nome: 'Você pede', texto: 'Preenche o formulário curto aqui da página.' },
-      { nome: 'Reunião de coleta', texto: 'Conversamos sobre o atendimento, a agenda e os orçamentos da sua clínica.' },
-      { nome: 'Mapa com a proposta', texto: 'Apresentamos o mapa de vazamentos e a proposta para corrigir o que vem primeiro.' },
+      { nome: 'Reunião de coleta', texto: 'Levantamos os dados de atendimento, agenda e orçamentos da sua clínica.' },
+      { nome: 'Mapa com a proposta', texto: 'Apresentamos o mapa de vazamentos e a proposta de implementação.' },
     ],
   },
 
   // 6. Para quem é e para quem não é (ICP do CLAUDE.md)
   paraQuem: {
     titulo: 'Para quem é o diagnóstico',
-    subtitulo: 'Ele é feito para um perfil específico de clínica.',
+    subtitulo: 'Não é pra toda clínica. É pra esse perfil aqui.',
     sim: {
       titulo: 'É para você se…',
       itens: [
@@ -320,13 +321,13 @@ export const paginaDiagnostico = {
         'Implante é o tratamento principal.',
         'O dono decide e tem equipe de atendimento.',
         'Recebe contatos e tem orçamentos parados.',
+        'Atende convênio e quer vender mais implantes particulares.',
       ],
     },
     nao: {
       titulo: 'Não é para você se…',
       itens: [
         'Sua clínica é uma franquia.',
-        'Trabalha com convênio ou atendimento popular.',
         'Procura milagre ou promessa de número.',
       ],
     },
@@ -334,9 +335,9 @@ export const paginaDiagnostico = {
 
   // 7. Formulário em 2 etapas — só existe nesta página (só visual: não envia para nenhum serviço)
   formulario: {
-    sobretitulo: 'Diagnóstico gratuito',
+    sobretitulo: 'Diagnóstico',
     titulo: 'Peça seu diagnóstico',
-    texto: 'Preencha em 2 etapas. Depois, falamos com você pelo WhatsApp para agendar a reunião.',
+    texto: 'Preencha em 2 etapas. Ao concluir, você recebe os próximos passos para agendar a reunião.',
   analisamosTitulo: 'O que analisamos',
   analisamos: [
     'Tempo de resposta aos contatos',
@@ -352,8 +353,10 @@ export const paginaDiagnostico = {
     etapa1: [
       { nome: 'nome', rotulo: 'Nome', tipo: 'text', placeholder: 'Seu nome…', autocomplete: 'name' },
       { nome: 'whatsapp', rotulo: 'WhatsApp', tipo: 'tel', placeholder: '(00) 00000-0000', autocomplete: 'tel' },
+      // Os 3 primeiros campos ocupam a linha inteira; os 2 últimos dividem a linha no computador.
+      // Cidade fica na linha inteira para o exemplo não ser cortado.
+      { nome: 'cidade', rotulo: 'Cidade/UF', tipo: 'text', placeholder: 'Ex.: Vitória da Conquista/BA', autocomplete: 'address-level2' },
       { nome: 'clinica', rotulo: 'Nome da clínica', tipo: 'text', placeholder: 'Nome da clínica…', autocomplete: 'organization' },
-      { nome: 'cidade', rotulo: 'Cidade/UF', tipo: 'text', placeholder: 'Ex.: Campinas/SP', autocomplete: 'address-level2' },
       { nome: 'instagram', rotulo: 'Instagram da clínica', tipo: 'text', placeholder: '@suaclinica', autocomplete: 'off' },
     ],
     continuar: 'Continuar',
@@ -365,10 +368,19 @@ export const paginaDiagnostico = {
       { nome: 'gargalo', rotulo: 'Onde mais perde paciente', opcoes: ['Resposta', 'Agendamento', 'Faltas', 'Orçamento parado', 'Não sei'] },
     ],
     lgpd: 'Autorizo a Rise Up a usar meus dados para contato sobre o diagnóstico, conforme a LGPD.',
-    enviar: 'Quero meu diagnóstico gratuito',
+    enviar: 'Quero meu diagnóstico',
     voltar: 'Voltar',
-    confirmacaoTitulo: 'Recebemos sua solicitação!',
-    confirmacaoTexto: 'Retornamos em até [PRAZO] pelo WhatsApp para agendar seu diagnóstico.',
+    // O formulário ainda não envia dados: a confirmação leva a pessoa a chamar no WhatsApp para agendar
+    confirmacaoTitulo: 'Pronto. Falta só agendar a reunião.',
+    confirmacaoTexto: 'O próximo passo é chamar a gente no WhatsApp para marcar a reunião de coleta.',
+    confirmacaoBotao: {
+      texto: 'Chamar no WhatsApp',
+      // Leitores de tela: avisa que o link abre em outra aba
+      rotuloAcessivel: 'Chamar no WhatsApp (abre em nova aba)',
+      href:
+        'https://wa.me/55779811124410?text=' +
+        encodeURIComponent('Olá, acabei de pedir o diagnóstico da minha clínica pelo site e quero agendar a reunião de coleta.'),
+    },
     verDeNovo: 'Ver o formulário de novo',
   },
   },
@@ -376,8 +388,10 @@ export const paginaDiagnostico = {
   // 8. Fechamento com a frase central
   fechamento: {
     titulo: { antes: 'Previsibilidade não é sorte. ', destaque: 'É sistema.' } as TituloDestaque,
-    texto: 'O primeiro passo é saber onde sua clínica perde paciente.',
-    botao: { texto: 'Quero meu diagnóstico gratuito', href: irParaFormulario },
+    texto: 'Uma reunião é o suficiente pra você enxergar onde o paciente está escapando.',
+    botao: { texto: 'Quero meu diagnóstico', href: irParaFormulario },
+    // Único direcionamento para o site oficial nesta página (discreto, abaixo do botão)
+    linkDiscreto: { pergunta: 'Quer conhecer a Rise Up antes?', texto: 'Visite o site oficial', href: '/' },
   },
 
   rodape: [{ texto: 'Página inicial', href: '/' }],

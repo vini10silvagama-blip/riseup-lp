@@ -14,8 +14,9 @@ Regras do projeto. Leia este arquivo inteiro antes de qualquer tarefa. Vale para
 - **Desejo central do dono:** previsibilidade. **Frase central da marca:** "Previsibilidade não é sorte. É sistema."
 - **Vilão:** dependência de indicação e processo comercial quebrado — atendimento lento, zero follow-up, orçamento parado no "vou pensar".
 - **Plano em 3 passos:** (1) diagnóstico do vazamento; (2) implementação do sistema; (3) previsibilidade, com números revisados toda semana.
-- **Cliente ideal (ICP):** clínica independente, média ou grande, com implante como tratamento principal, dono na decisão, equipe de atendimento, volume de contatos e orçamentos parados.
-- **Não é para:** franquias, clínicas de convênio ou populares, nem quem busca milagre.
+- **Cliente ideal (ICP):** clínica independente, média ou grande, com implante como tratamento principal, dono na decisão que quer vender mais implantes, equipe de atendimento, volume de contatos e orçamentos parados.
+- **Convênio não é exclusão:** o que importa é o dono querer vender mais implantes. O sistema converte em implantes particulares os contatos que já chegam.
+- **Não é para:** franquias e quem busca milagre ou promessa de número.
 - Objetivo da página: levar o visitante a pedir o **diagnóstico gratuito** (formulário).
 - A página evolui em camadas: **dor → solução → oferta**. Cada seção aprofunda a anterior.
 - A **Rise Up é a protagonista**. O **Rise Connect** é uma das soluções dela (pilar de conversão comercial), não o centro da página.
