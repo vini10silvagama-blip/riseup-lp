@@ -378,7 +378,7 @@ export const paginaDiagnostico = {
       // Leitores de tela: avisa que o link abre em outra aba
       rotuloAcessivel: 'Chamar no WhatsApp (abre em nova aba)',
       href:
-        'https://wa.me/55779811124410?text=' +
+        'https://wa.me/5577981124410?text=' +
         encodeURIComponent('Olá, acabei de pedir o diagnóstico da minha clínica pelo site e quero agendar a reunião de coleta.'),
     },
     verDeNovo: 'Ver o formulário de novo',
