@@ -1,14 +1,16 @@
 ---
-// 9. Para quem é + o que assumimos (FILTRO)
+// 5. Sucesso x fracasso: como fica a vida do dono com e sem sistema (o bloco "assumimos" é opcional)
 import { paraQuem } from '../content/conteudo';
 import Divisor from './ui/Divisor.astro';
 import Icone from './ui/Icone.astro';
+
+const { assumimos, assumimosTitulo } = paraQuem as typeof paraQuem & { assumimos?: string[]; assumimosTitulo?: string };
 ---
 
 <section class="secao bg-cinza-claro" aria-labelledby="titulo-para-quem">
   <div class="container-lp flex flex-col items-center gap-11">
     <div class="flex max-w-[880px] flex-col items-center gap-4 text-center" data-revelar>
-      <Divisor icone="filtro" />
+      <Divisor icone="grafico" />
       <h2 id="titulo-para-quem" class="text-[30px] leading-[1.18] tracking-[-0.02em] md:text-[42px]">{paraQuem.titulo}</h2>
       <p class="subtitulo">{paraQuem.subtitulo}</p>
     </div>
@@ -45,11 +47,12 @@ import Icone from './ui/Icone.astro';
       </div>
     </div>
 
+    {assumimos && (
     <div class="flex w-full max-w-[1080px] flex-col gap-4" data-revelar>
-      <h3 class="text-center text-[22px]">{paraQuem.assumimosTitulo}</h3>
+      <h3 class="text-center text-[22px]">{assumimosTitulo}</h3>
       <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3.5" data-revelar-filhos>
         {
-          paraQuem.assumimos.map((item) => (
+          assumimos.map((item) => (
             <li class="card-hover flex gap-2.5 rounded-[14px] bg-branco p-[18px] text-[15px] leading-[1.45]">
               <Icone nome="check" class="mt-0.5 size-[18px] shrink-0 text-ciano-escuro" espessura={2.4} />
               {item}
@@ -58,5 +61,6 @@ import Icone from './ui/Icone.astro';
         }
       </ul>
     </div>
+    )}
   </div>
 </section>
