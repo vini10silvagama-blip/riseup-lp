@@ -2,6 +2,11 @@
 // Rodapé escuro
 import { rodape, site } from '../content/conteudo';
 import Icone from './ui/Icone.astro';
+
+interface Props {
+  links?: { texto: string; href: string }[];
+}
+const { links = rodape.links } = Astro.props;
 ---
 
 <footer class="fundo-escuro bg-preto py-10 text-sm text-cinza-escuro-texto">
@@ -12,7 +17,7 @@ import Icone from './ui/Icone.astro';
     <nav aria-label="Rodapé">
       <ul class="flex flex-wrap gap-x-7 gap-y-3">
         {
-          rodape.links.map((link) => (
+          links.map((link) => (
             <li>
               <a href={link.href} class="transition-colors hover:text-branco">
                 {link.texto}

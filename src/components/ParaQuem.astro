@@ -4,15 +4,22 @@ import { paraQuem } from '../content/conteudo';
 import Divisor from './ui/Divisor.astro';
 import Icone from './ui/Icone.astro';
 
-const { assumimos, assumimosTitulo } = paraQuem as typeof paraQuem & { assumimos?: string[]; assumimosTitulo?: string };
+// Conteúdo opcional: sem a prop, usa o texto da página principal
+interface Props {
+  conteudo?: typeof paraQuem;
+  icone?: 'grafico' | 'filtro';
+}
+const c = Astro.props.conteudo ?? paraQuem;
+const icone = Astro.props.icone ?? 'grafico';
+const { assumimos, assumimosTitulo } = c as typeof paraQuem & { assumimos?: string[]; assumimosTitulo?: string };
 ---
 
 <section class="secao bg-cinza-claro" aria-labelledby="titulo-para-quem">
   <div class="container-lp flex flex-col items-center gap-11">
     <div class="flex max-w-[880px] flex-col items-center gap-4 text-center" data-revelar>
-      <Divisor icone="grafico" />
-      <h2 id="titulo-para-quem" class="text-[30px] leading-[1.18] tracking-[-0.02em] md:text-[42px]">{paraQuem.titulo}</h2>
-      <p class="subtitulo">{paraQuem.subtitulo}</p>
+      <Divisor icone={icone} />
+      <h2 id="titulo-para-quem" class="text-[30px] leading-[1.18] tracking-[-0.02em] md:text-[42px]">{c.titulo}</h2>
+      <p class="subtitulo">{c.subtitulo}</p>
     </div>
 
     <div
@@ -20,10 +27,10 @@ const { assumimos, assumimosTitulo } = paraQuem as typeof paraQuem & { assumimos
       data-revelar
     >
       <div class="relative z-[1] flex flex-col gap-3 rounded-t-3xl bg-linear-to-br from-ciano to-[#7FEAE7] p-6 shadow-[0_24px_60px_-18px_rgba(41,217,213,0.6)] md:rounded-l-3xl md:rounded-tr-none md:p-11">
-        <h3 class="mb-2 text-[22px]">{paraQuem.sim.titulo}</h3>
+        <h3 class="mb-2 text-[22px]">{c.sim.titulo}</h3>
         <ul class="flex flex-col gap-3">
           {
-            paraQuem.sim.itens.map((item) => (
+            c.sim.itens.map((item) => (
               <li class="flex gap-2.5 rounded-xl bg-branco/45 px-4 py-3.5 text-[15px] leading-[1.4] font-medium">
                 <Icone nome="check" class="mt-0.5 size-[18px] shrink-0" espessura={2.4} />
                 {item}
@@ -33,10 +40,10 @@ const { assumimos, assumimosTitulo } = paraQuem as typeof paraQuem & { assumimos
         </ul>
       </div>
       <div class="fundo-escuro flex flex-col gap-3 rounded-b-3xl bg-linear-to-br from-preto to-[#1E2020] p-6 text-branco shadow-[0_30px_60px_-24px_rgba(20,20,20,0.35)] md:rounded-r-3xl md:rounded-bl-none md:p-11">
-        <h3 class="mb-2 text-[22px]">{paraQuem.nao.titulo}</h3>
+        <h3 class="mb-2 text-[22px]">{c.nao.titulo}</h3>
         <ul class="flex flex-col gap-3">
           {
-            paraQuem.nao.itens.map((item) => (
+            c.nao.itens.map((item) => (
               <li class="flex gap-2.5 rounded-xl bg-preto-2 px-4 py-3.5 text-[15px] leading-[1.4]">
                 <Icone nome="x" class="mt-0.5 size-[18px] shrink-0 text-ciano" espessura={2.4} />
                 {item}

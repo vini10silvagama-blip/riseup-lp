@@ -2,6 +2,13 @@
 import '../styles/global.css';
 import { site } from '../content/conteudo';
 
+// Título e descrição próprios da página (sem prop, usa os da página principal)
+interface Props {
+  titulo?: string;
+  descricao?: string;
+}
+const { titulo = site.titulo, descricao = site.descricao } = Astro.props;
+
 const urlBase = Astro.site ?? Astro.url;
 // Provisório: logo como imagem de compartilhamento até existir uma arte própria (1200×630)
 const imagemOg = new URL('/img/logo-riseup.png', urlBase);
@@ -12,8 +19,8 @@ const imagemOg = new URL('/img/logo-riseup.png', urlBase);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.titulo}</title>
-    <meta name="description" content={site.descricao} />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
     <meta name="theme-color" content="#FFFFFF" />
     <!-- Favicon: só o símbolo circular do dente (gerado a partir de LOGO/LOGO RISEUP.png) -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -25,8 +32,8 @@ const imagemOg = new URL('/img/logo-riseup.png', urlBase);
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content={site.nomeMarca} />
-    <meta property="og:title" content={site.titulo} />
-    <meta property="og:description" content={site.descricao} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
     <meta property="og:url" content={Astro.url.href} />
     <meta property="og:image" content={imagemOg.href} />
     <meta name="twitter:card" content="summary_large_image" />

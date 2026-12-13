@@ -1,0 +1,29 @@
+---
+// Página do diagnóstico (link da bio do Instagram). Um objetivo só: pedir o diagnóstico.
+// Reaproveita os componentes da página principal com os textos de `paginaDiagnostico`.
+import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
+import Hero from '../components/Hero.astro';
+import Problema from '../components/Problema.astro';
+import OQueFazemos from '../components/OQueFazemos.astro';
+import ComoFunciona from '../components/ComoFunciona.astro';
+import ParaQuem from '../components/ParaQuem.astro';
+import Diagnostico from '../components/Diagnostico.astro';
+import Fechamento from '../components/Fechamento.astro';
+import Rodape from '../components/Rodape.astro';
+import { paginaDiagnostico as p } from '../content/conteudo';
+---
+
+<Base titulo={p.seo.titulo} descricao={p.seo.descricao}>
+  <Topo menu={p.topo.menu} botao={p.topo.botao} />
+  <main id="conteudo">
+    <Hero conteudo={p.hero} />
+    <Problema conteudo={p.sinais} />
+    <OQueFazemos id="o-que-voce-recebe" conteudo={p.recebe} />
+    <ComoFunciona conteudo={p.passos} />
+    <ParaQuem conteudo={p.paraQuem} icone="filtro" />
+    <Diagnostico id="formulario" conteudo={p.formulario} />
+    <Fechamento conteudo={p.fechamento} />
+  </main>
+  <Rodape links={p.rodape} />
+</Base>

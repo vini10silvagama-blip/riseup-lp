@@ -1,6 +1,7 @@
 ---
-// 3. O que muda quando a Rise Up assume — âncora "Sobre" (ponte DOR → SOLUÇÃO)
-import { oQueFazemos } from '../content/conteudo';
+// Cartões com fala, resposta e mini ilustração + faixa escura + botão.
+// Usado em /diagnostico ("O que você recebe"). O conteúdo vem por prop.
+import type { TituloDestaque } from '../content/conteudo';
 import Botao from './ui/Botao.astro';
 import Destaque from './ui/Destaque.astro';
 import Icone from './ui/Icone.astro';
@@ -8,9 +9,22 @@ import Icone from './ui/Icone.astro';
 type NomeIcone = Parameters<typeof Icone>[0]['nome'];
 // Alturas decrescentes das barras do funil (em % da altura máxima) — só forma, sem números
 const alturasFunil = [100, 72, 48, 30];
+
+interface Props {
+  id?: string;
+  conteudo: {
+    titulo: string;
+    subtitulo?: string;
+    rotuloSolucao: string;
+    cards: { icone: string; dor: string; solucao: string; ilustracao: { tipo: string; itens: string[] } }[];
+    manifesto: TituloDestaque;
+    botao: { texto: string; href: string };
+  };
+}
+const { id = 'sobre', conteudo: oQueFazemos } = Astro.props;
 ---
 
-<section id="sobre" class="bg-branco py-16 md:py-24" aria-labelledby="titulo-sobre">
+<section id={id} class="bg-branco py-16 md:py-24" aria-labelledby={`titulo-${id}`}>
   <div class="container-lp">
     <div class="mx-auto flex max-w-[900px] flex-col items-center text-center" data-revelar>
       <span
@@ -19,7 +33,8 @@ const alturasFunil = [100, 72, 48, 30];
       >
         <Icone nome="brilho" class="size-6 text-ciano-escuro" espessura={1.75} />
       </span>
-      <h2 id="titulo-sobre" class="titulo-secao text-balance">{oQueFazemos.titulo}</h2>
+      <h2 id={`titulo-${id}`} class="titulo-secao text-balance">{oQueFazemos.titulo}</h2>
+      {oQueFazemos.subtitulo && <p class="subtitulo mt-4 max-w-[760px]">{oQueFazemos.subtitulo}</p>}
     </div>
 
     <!-- Subgrid: ícone, fala, rótulo, resposta e ilustração ficam alinhados entre os cartões da mesma linha;

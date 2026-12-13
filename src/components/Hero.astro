@@ -4,8 +4,13 @@ import { hero } from '../content/conteudo';
 import Botao from './ui/Botao.astro';
 import Icone from './ui/Icone.astro';
 
+// Conteúdo opcional: sem a prop, usa o texto da página principal
+interface Props {
+  conteudo?: typeof hero;
+}
+const c = Astro.props.conteudo ?? hero;
 // Título: o "\n" do conteúdo vira quebra de linha só no computador
-const linhasTitulo = hero.titulo.antes.split('\n');
+const linhasTitulo = c.titulo.antes.split('\n');
 ---
 
 <!-- Topo: 72px abaixo do cabeçalho fixo (72px de cabeçalho no celular, 88px a partir de 768px) -->
@@ -34,7 +39,7 @@ const linhasTitulo = hero.titulo.antes.split('\n');
             <path d="M128,50c12,8,26,12,42,12"></path>
           </svg>
         </span>
-        {hero.etiqueta}
+        {c.etiqueta}
       </p>
       <h1 id="titulo-hero" class="mt-7 text-[38px] leading-[1.1] tracking-[-0.03em] text-balance md:text-[56px] lg:text-[68px]">
         {
@@ -44,16 +49,16 @@ const linhasTitulo = hero.titulo.antes.split('\n');
               {i < linhasTitulo.length - 1 && <br class="hidden lg:block" />}
             </>
           ))
-        }<span class="text-ciano-escuro">{hero.titulo.destaque}</span>
+        }<span class="text-ciano-escuro">{c.titulo.destaque}</span>
       </h1>
-      <p class="mt-6 max-w-[640px] text-[17px] leading-[1.6] text-cinza-texto md:text-lg">{hero.subtitulo}</p>
+      <p class="mt-6 max-w-[640px] text-[17px] leading-[1.6] text-cinza-texto md:text-lg">{c.subtitulo}</p>
       <div class="mt-9 flex w-full flex-col items-center sm:w-auto">
-        <Botao href={hero.botaoPrincipal.href} shimmerAuto class="w-full shadow-[0_6px_18px_rgba(41,217,213,0.28)]! sm:w-auto">{hero.botaoPrincipal.texto}</Botao>
+        <Botao href={c.botaoPrincipal.href} shimmerAuto class="w-full shadow-[0_6px_18px_rgba(41,217,213,0.28)]! sm:w-auto">{c.botaoPrincipal.texto}</Botao>
         <p class="mt-3.5 flex items-center gap-2 text-[15px] font-semibold text-preto">
           <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#E3FAF8]" aria-hidden="true">
             <Icone nome="check" class="size-[18px] text-ciano-escuro" espessura={2.2} />
           </span>
-          {hero.notaBotao}
+          {c.notaBotao}
         </p>
       </div>
     </div>

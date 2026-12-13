@@ -3,6 +3,12 @@
 import { problema } from '../content/conteudo';
 import Botao from './ui/Botao.astro';
 import Icone from './ui/Icone.astro';
+
+// Conteúdo opcional: sem a prop, usa o texto da página principal
+interface Props {
+  conteudo?: typeof problema;
+}
+const c = Astro.props.conteudo ?? problema;
 ---
 
 <section class="problema bg-cinza-claro py-16 lg:py-24" aria-labelledby="titulo-problema">
@@ -15,20 +21,20 @@ import Icone from './ui/Icone.astro';
       >
         <Icone nome="filtro" class="size-6 text-ciano-escuro" espessura={1.75} />
       </span>
-      <h2 id="titulo-problema" class="titulo-secao text-balance">{problema.titulo}</h2>
-      <p class="mt-5 text-lg leading-[1.55] text-cinza-texto">{problema.subtitulo}</p>
-      <Botao href={problema.link.href} class="mt-8 w-full py-4 font-semibold! shadow-[0_6px_18px_rgba(41,217,213,0.28)]! lg:w-auto">
-        {problema.link.texto}
+      <h2 id="titulo-problema" class="titulo-secao text-balance">{c.titulo}</h2>
+      <p class="mt-5 text-lg leading-[1.55] text-cinza-texto">{c.subtitulo}</p>
+      <Botao href={c.link.href} class="mt-8 w-full py-4 font-semibold! shadow-[0_6px_18px_rgba(41,217,213,0.28)]! lg:w-auto">
+        {c.link.texto}
       </Botao>
     </div>
 
     <div
       class="cartao-jornada rounded-card border border-borda bg-branco px-5 py-6 shadow-[0_12px_32px_rgba(20,20,20,0.06)] lg:col-span-7 lg:px-10 lg:py-9"
     >
-      <h3 class="mb-6 font-texto text-[15px] font-semibold text-ciano-escuro">{problema.jornadaTitulo}</h3>
+      <h3 class="mb-6 font-texto text-[15px] font-semibold text-ciano-escuro">{c.jornadaTitulo}</h3>
       <ol class="linha-tempo flex flex-col gap-6">
         {
-          problema.etapas.map((etapa, i) => (
+          c.etapas.map((etapa, i) => (
             <li class="etapa relative grid grid-cols-[var(--circulo)_1fr] gap-x-4">
               <span class="numero relative z-[1] flex size-(--circulo) items-center justify-center rounded-full border-[1.5px] border-ciano bg-ciano text-base font-bold text-preto">
                 {i + 1}

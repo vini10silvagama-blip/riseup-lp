@@ -3,8 +3,9 @@
 // Para alterar a copy, edite apenas este arquivo. Os componentes em
 // src/components/ só cuidam do layout.
 //
-// Roteiro (StoryBrand): hero → problema → guia → plano → sucesso x fracasso
-// → chamada para ação (diagnóstico) → FAQ.
+// Página principal (StoryBrand): hero → problema → guia → plano → sucesso x
+// fracasso → fechamento (leva para /diagnostico) → FAQ.
+// Página /diagnostico (link da bio): textos em `paginaDiagnostico`, no fim do arquivo.
 // Títulos com palavra em destaque (ciano) usam { antes, destaque, depois }.
 // Textos entre colchetes, como [PRAZO], são placeholders pendentes.
 // =====================================================================
@@ -31,7 +32,8 @@ export const links = {
   quemSomos: '#sobre',
   comoFunciona: '#como-funciona',
   perguntas: '#perguntas',
-  diagnostico: '#diagnostico',
+  // Página própria do diagnóstico (link da bio do Instagram)
+  diagnostico: '/diagnostico',
 };
 
 // ---------------------------------------------------------------------
@@ -167,46 +169,12 @@ export const paraQuem = {
 };
 
 // ---------------------------------------------------------------------
-// 6. Chamada para ação — diagnóstico + formulário (só visual: não envia para nenhum serviço)
+// 6. Fechamento — repete a frase central e leva para a página /diagnostico
 // ---------------------------------------------------------------------
-export const diagnostico = {
-  sobretitulo: 'Diagnóstico gratuito',
-  titulo: 'Previsibilidade não é sorte. É sistema.',
-  texto: 'Comece pelo diagnóstico: em uma reunião, mostramos onde sua clínica perde paciente e o que corrigir primeiro.',
-  analisamosTitulo: 'O que analisamos',
-  analisamos: [
-    'Tempo de resposta aos contatos',
-    'Agendamentos, faltas e cancelamentos',
-    'Orçamentos parados e follow-up',
-    'Quanto a clínica depende de indicação',
-  ],
-  formulario: {
-    titulo: 'Solicite seu diagnóstico',
-    etapa: (n: number) => `Etapa ${n} de 2`,
-    concluido: 'Concluído',
-    selecione: 'Selecione',
-    etapa1: [
-      { nome: 'nome', rotulo: 'Nome', tipo: 'text', placeholder: 'Seu nome…', autocomplete: 'name' },
-      { nome: 'whatsapp', rotulo: 'WhatsApp', tipo: 'tel', placeholder: '(00) 00000-0000', autocomplete: 'tel' },
-      { nome: 'clinica', rotulo: 'Nome da clínica', tipo: 'text', placeholder: 'Nome da clínica…', autocomplete: 'organization' },
-      { nome: 'cidade', rotulo: 'Cidade/UF', tipo: 'text', placeholder: 'Ex.: Campinas/SP', autocomplete: 'address-level2' },
-      { nome: 'instagram', rotulo: 'Instagram da clínica', tipo: 'text', placeholder: '@suaclinica', autocomplete: 'off' },
-    ],
-    continuar: 'Continuar',
-    etapa2: [
-      { nome: 'tratamento', rotulo: 'Tratamento principal da clínica', opcoes: ['Implante', 'Outro tratamento de alto ticket', 'Clínica geral'] },
-      { nome: 'contatos', rotulo: 'Contatos por mês', opcoes: ['Até 50', '50 a 150', '150 a 300', 'Mais de 300', 'Não sei'] },
-      { nome: 'responde', rotulo: 'Quem responde os contatos', opcoes: ['Recepção', 'O dono', 'Equipe comercial', 'Ninguém definido'] },
-      { nome: 'orcamentos', rotulo: 'Quem acompanha orçamentos parados', opcoes: ['Recepção', 'O dono', 'Equipe comercial', 'Ninguém'] },
-      { nome: 'gargalo', rotulo: 'Onde mais perde paciente', opcoes: ['Resposta', 'Agendamento', 'Faltas', 'Orçamento parado', 'Não sei'] },
-    ],
-    lgpd: 'Autorizo a Rise Up a usar meus dados para contato sobre o diagnóstico, conforme a LGPD.',
-    enviar: 'Quero meu diagnóstico gratuito',
-    voltar: 'Voltar',
-    confirmacaoTitulo: 'Recebemos sua solicitação!',
-    confirmacaoTexto: 'Retornamos em até [PRAZO] pelo WhatsApp para agendar seu diagnóstico.',
-    verDeNovo: 'Ver o formulário de novo',
-  },
+export const fechamento = {
+  titulo: fraseCentral as TituloDestaque,
+  texto: 'O primeiro passo é o diagnóstico gratuito: mostramos onde sua clínica perde paciente e o que corrigir primeiro.',
+  botao: { texto: 'Quero meu diagnóstico gratuito', href: links.diagnostico },
 };
 
 // ---------------------------------------------------------------------
@@ -242,4 +210,175 @@ export const faq = {
 export const rodape = {
   links: cabecalho.menu,
   direitos: '© 2026 Rise Up Odonto. Todos os direitos reservados.',
+};
+
+// =====================================================================
+// PÁGINA /diagnostico (link da bio do Instagram)
+// Um objetivo só: pedir o diagnóstico. Reaproveita os componentes da
+// página principal; cada bloco abaixo tem o mesmo formato do bloco
+// equivalente lá em cima.
+// =====================================================================
+const irParaFormulario = '#formulario';
+
+export const paginaDiagnostico = {
+  seo: {
+    titulo: 'Diagnóstico gratuito — Rise Up Odonto',
+    descricao:
+      'Descubra onde sua clínica de implante perde paciente entre o contato e a cadeira. Em uma reunião, mostramos o vazamento e o que corrigir primeiro. Gratuito e sem compromisso.',
+  },
+
+  // 1. Topo simples: só logo e botão
+  topo: {
+    menu: [] as { texto: string; href: string }[],
+    botao: { texto: 'Pedir diagnóstico', href: irParaFormulario },
+  },
+
+  // 2. Hero
+  hero: {
+    etiqueta: 'Para clínicas independentes de implante',
+    titulo: {
+      antes: 'Descubra onde sua clínica perde paciente ',
+      destaque: 'entre o contato e a cadeira.',
+    } as TituloDestaque,
+    subtitulo: 'Em uma reunião, mapeamos seu funil e mostramos onde está o vazamento e o que corrigir primeiro.',
+    botaoPrincipal: { texto: 'Quero meu diagnóstico gratuito', href: irParaFormulario },
+    notaBotao: 'Gratuito e sem compromisso.',
+  },
+
+  // 3. Sinais do problema (mesmo formato da seção "Problema")
+  sinais: {
+    sobretitulo: 'Sinais',
+    titulo: 'Algum desses sinais acontece na sua clínica?',
+    subtitulo: 'Se a resposta é sim, o paciente está se perdendo entre o contato e a cadeira.',
+    link: { texto: 'Quero descobrir onde perco', href: irParaFormulario },
+    jornadaTitulo: 'Sinais de vazamento',
+    etapas: [
+      { nome: 'O paciente some no WhatsApp', texto: 'A conversa esfria e ninguém retoma.' },
+      { nome: 'Orçamento parado no “vou pensar”', texto: 'E ninguém acompanha a decisão.' },
+      { nome: 'Faltas na agenda', texto: 'Horários vazios que ninguém recupera.' },
+      { nome: 'Ninguém sabe quantas avaliações entram na semana', texto: 'Sem esse número, não existe previsibilidade.' },
+    ],
+  },
+
+  // 4. O que você recebe: o mapa de vazamentos (exemplos ilustrativos)
+  recebe: {
+    titulo: 'O que você recebe: o mapa de vazamentos em uma página',
+    subtitulo: 'Um retrato direto de onde o paciente se perde e por onde começar.',
+    rotuloSolucao: 'No mapa',
+    cards: [
+      {
+        icone: 'grafico',
+        dor: '“Em que etapa eu perco mais?”',
+        solucao: 'O funil da sua clínica, do contato ao orçamento fechado.',
+        ilustracao: { tipo: 'funil', itens: ['Contatos', 'Agend.', 'Comp.', 'Fech.'] },
+      },
+      {
+        icone: 'lista-check',
+        dor: '“O que está mais fraco na operação?”',
+        solucao: 'Uma pontuação para cada área: atendimento, agenda e follow-up.',
+        ilustracao: { tipo: 'checklist', itens: ['Atendimento 6/10', 'Agenda 8/10', 'Follow-up 3/10'] },
+      },
+      {
+        icone: 'mensagem',
+        dor: '“Quanto está parado esperando decisão?”',
+        solucao: 'O dinheiro parado em orçamentos que ninguém está acompanhando.',
+        ilustracao: { tipo: 'conversa', itens: ['Orçamento enviado', 'Sem retorno há 21 dias'] },
+      },
+      {
+        icone: 'alvo',
+        dor: '“Por onde eu começo?”',
+        solucao: 'Os 3 vazamentos prioritários, em ordem do que corrigir primeiro.',
+        ilustracao: { tipo: 'acompanhamento', itens: ['1º', '2º', '3º'] },
+      },
+    ],
+    manifesto: {
+      antes: 'Exemplos ilustrativos. Não prometemos número de pacientes, avaliações ou faturamento. ',
+      destaque: 'Entregamos o mapa e o caminho.',
+    } as TituloDestaque,
+    botao: { texto: 'Quero meu mapa de vazamentos', href: irParaFormulario },
+  },
+
+  // 5. Como funciona em 3 passos (mesmo formato do "Plano")
+  passos: {
+    sobretitulo: 'Como funciona',
+    titulo: 'Três passos, sem complicação',
+    etapas: [
+      { nome: 'Você pede', texto: 'Preenche o formulário curto aqui da página.' },
+      { nome: 'Reunião de coleta', texto: 'Conversamos sobre o atendimento, a agenda e os orçamentos da sua clínica.' },
+      { nome: 'Mapa com a proposta', texto: 'Apresentamos o mapa de vazamentos e a proposta para corrigir o que vem primeiro.' },
+    ],
+  },
+
+  // 6. Para quem é e para quem não é (ICP do CLAUDE.md)
+  paraQuem: {
+    titulo: 'Para quem é o diagnóstico',
+    subtitulo: 'Ele é feito para um perfil específico de clínica.',
+    sim: {
+      titulo: 'É para você se…',
+      itens: [
+        'Sua clínica é independente, de porte médio ou grande.',
+        'Implante é o tratamento principal.',
+        'O dono decide e tem equipe de atendimento.',
+        'Recebe contatos e tem orçamentos parados.',
+      ],
+    },
+    nao: {
+      titulo: 'Não é para você se…',
+      itens: [
+        'Sua clínica é uma franquia.',
+        'Trabalha com convênio ou atendimento popular.',
+        'Procura milagre ou promessa de número.',
+      ],
+    },
+  },
+
+  // 7. Formulário em 2 etapas — só existe nesta página (só visual: não envia para nenhum serviço)
+  formulario: {
+    sobretitulo: 'Diagnóstico gratuito',
+    titulo: 'Peça seu diagnóstico',
+    texto: 'Preencha em 2 etapas. Depois, falamos com você pelo WhatsApp para agendar a reunião.',
+  analisamosTitulo: 'O que analisamos',
+  analisamos: [
+    'Tempo de resposta aos contatos',
+    'Agendamentos, faltas e cancelamentos',
+    'Orçamentos parados e follow-up',
+    'Quanto a clínica depende de indicação',
+  ],
+  formulario: {
+    titulo: 'Solicite seu diagnóstico',
+    etapa: (n: number) => `Etapa ${n} de 2`,
+    concluido: 'Concluído',
+    selecione: 'Selecione',
+    etapa1: [
+      { nome: 'nome', rotulo: 'Nome', tipo: 'text', placeholder: 'Seu nome…', autocomplete: 'name' },
+      { nome: 'whatsapp', rotulo: 'WhatsApp', tipo: 'tel', placeholder: '(00) 00000-0000', autocomplete: 'tel' },
+      { nome: 'clinica', rotulo: 'Nome da clínica', tipo: 'text', placeholder: 'Nome da clínica…', autocomplete: 'organization' },
+      { nome: 'cidade', rotulo: 'Cidade/UF', tipo: 'text', placeholder: 'Ex.: Campinas/SP', autocomplete: 'address-level2' },
+      { nome: 'instagram', rotulo: 'Instagram da clínica', tipo: 'text', placeholder: '@suaclinica', autocomplete: 'off' },
+    ],
+    continuar: 'Continuar',
+    etapa2: [
+      { nome: 'tratamento', rotulo: 'Tratamento principal da clínica', opcoes: ['Implante', 'Outro tratamento de alto ticket', 'Clínica geral'] },
+      { nome: 'contatos', rotulo: 'Contatos por mês', opcoes: ['Até 50', '50 a 150', '150 a 300', 'Mais de 300', 'Não sei'] },
+      { nome: 'responde', rotulo: 'Quem responde os contatos', opcoes: ['Recepção', 'O dono', 'Equipe comercial', 'Ninguém definido'] },
+      { nome: 'orcamentos', rotulo: 'Quem acompanha orçamentos parados', opcoes: ['Recepção', 'O dono', 'Equipe comercial', 'Ninguém'] },
+      { nome: 'gargalo', rotulo: 'Onde mais perde paciente', opcoes: ['Resposta', 'Agendamento', 'Faltas', 'Orçamento parado', 'Não sei'] },
+    ],
+    lgpd: 'Autorizo a Rise Up a usar meus dados para contato sobre o diagnóstico, conforme a LGPD.',
+    enviar: 'Quero meu diagnóstico gratuito',
+    voltar: 'Voltar',
+    confirmacaoTitulo: 'Recebemos sua solicitação!',
+    confirmacaoTexto: 'Retornamos em até [PRAZO] pelo WhatsApp para agendar seu diagnóstico.',
+    verDeNovo: 'Ver o formulário de novo',
+  },
+  },
+
+  // 8. Fechamento com a frase central
+  fechamento: {
+    titulo: { antes: 'Previsibilidade não é sorte. ', destaque: 'É sistema.' } as TituloDestaque,
+    texto: 'O primeiro passo é saber onde sua clínica perde paciente.',
+    botao: { texto: 'Quero meu diagnóstico gratuito', href: irParaFormulario },
+  },
+
+  rodape: [{ texto: 'Página inicial', href: '/' }],
 };

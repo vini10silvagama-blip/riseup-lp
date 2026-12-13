@@ -4,10 +4,16 @@ import { comoFunciona } from '../content/conteudo';
 import Cabecalho from './ui/Cabecalho.astro';
 import Icone from './ui/Icone.astro';
 
+// Conteúdo opcional: sem a prop, usa o texto da página principal
+interface Props {
+  conteudo?: typeof comoFunciona;
+}
+const c = Astro.props.conteudo ?? comoFunciona;
 // Tipagem solta: cada bloco extra é opcional no conteúdo
-const { faixa, dashboard } = comoFunciona as typeof comoFunciona & {
+const { faixa, dashboard, crm } = c as typeof comoFunciona & {
   faixa?: { destaque: string; resto: string };
   dashboard?: { titulo: string; texto: string };
+  crm?: { etiqueta: string; texto: string };
 };
 ---
 
@@ -16,9 +22,9 @@ const { faixa, dashboard } = comoFunciona as typeof comoFunciona & {
     <Cabecalho
       id="titulo-como-funciona"
       icone="conversao"
-      sobretitulo={comoFunciona.sobretitulo}
-      titulo={comoFunciona.titulo}
-      subtitulo={comoFunciona.subtitulo}
+      sobretitulo={c.sobretitulo}
+      titulo={c.titulo}
+      subtitulo={c.subtitulo}
     />
 
     {faixa && (
@@ -34,7 +40,7 @@ const { faixa, dashboard } = comoFunciona as typeof comoFunciona & {
 
     <ol class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5" data-revelar-filhos>
       {
-        comoFunciona.etapas.map((etapa, i) => (
+        c.etapas.map((etapa, i) => (
           <li class="card-hover flex flex-col gap-3 rounded-card bg-cinza-claro p-6 md:p-7">
             <div class="flex items-center gap-3">
               <span class="flex size-[38px] shrink-0 items-center justify-center rounded-full bg-ciano font-bold">{i + 1}</span>
@@ -44,19 +50,19 @@ const { faixa, dashboard } = comoFunciona as typeof comoFunciona & {
               <p class="flex gap-1.5 text-[13.5px] text-cinza-texto">
                 <Icone nome="x" class="mt-[3px] size-3.5 shrink-0" espessura={2.4} />
                 <span>
-                  {comoFunciona.rotuloSemSistema} {etapa.semSistema}
+                  {c.rotuloSemSistema} {etapa.semSistema}
                 </span>
               </p>
             )}
             <p class="text-[15px] leading-normal md:text-base">{etapa.texto}</p>
             {etapa.solucao && (
               <p class="text-[13px] text-cinza-texto">
-                <strong class="text-preto">{comoFunciona.rotuloSolucao}</strong> {etapa.solucao}
+                <strong class="text-preto">{c.rotuloSolucao}</strong> {etapa.solucao}
               </p>
             )}
             {etapa.joao && (
               <p class="mt-auto rounded-[10px] bg-ciano-suave px-3 py-2.5 text-[13px]">
-                <strong>{comoFunciona.nomeExemplo}</strong> {etapa.joao}
+                <strong>{c.nomeExemplo}</strong> {etapa.joao}
               </p>
             )}
           </li>
@@ -64,10 +70,11 @@ const { faixa, dashboard } = comoFunciona as typeof comoFunciona & {
       }
     </ol>
 
+    {crm && (
     <div class:list={['grid gap-4 lg:gap-5', dashboard && 'lg:grid-cols-[1fr_340px]']} data-revelar>
       <div class="flex flex-col gap-4 rounded-card bg-linear-to-br from-preto to-[#1E2020] p-6 text-branco sm:flex-row sm:items-center sm:gap-5 md:px-8">
-        <span class="self-start rounded-[10px] bg-ciano px-3.5 py-2 text-sm font-bold whitespace-nowrap text-preto sm:self-center">{comoFunciona.crm.etiqueta}</span>
-        <p class="text-base leading-[1.45] md:text-[17px]">{comoFunciona.crm.texto}</p>
+        <span class="self-start rounded-[10px] bg-ciano px-3.5 py-2 text-sm font-bold whitespace-nowrap text-preto sm:self-center">{crm.etiqueta}</span>
+        <p class="text-base leading-[1.45] md:text-[17px]">{crm.texto}</p>
         <Icone nome="seta" class="hidden size-7 shrink-0 text-ciano lg:block" />
       </div>
       {dashboard && (
@@ -77,5 +84,6 @@ const { faixa, dashboard } = comoFunciona as typeof comoFunciona & {
         </div>
       )}
     </div>
+    )}
   </div>
 </section>
