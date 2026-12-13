@@ -8,8 +8,14 @@ Regras do projeto. Leia este arquivo inteiro antes de qualquer tarefa. Vale para
 
 ## 1. O projeto
 
-- Landing page da **Rise Up Odonto**, agência que entrega um **sistema de captação, conversão e retenção** para clínicas odontológicas.
-- Público: donos de clínicas que faturam **acima de R$ 70 mil/mês** e trabalham com **procedimentos de alto valor**.
+- Landing page da **Rise Up Odonto**. Ajudamos **clínicas independentes de implante a parar de perder paciente entre o contato e a cadeira**.
+- **Implante** é o tratamento principal da comunicação. **Tratamentos de alto ticket** são o guarda-chuva da entrega, com o mesmo sistema.
+- **Não vendemos captação nem anúncios.** O cliente ideal já recebe leads; o vazamento está entre **contato, atendimento, agendamento e fechamento de orçamento**.
+- **Desejo central do dono:** previsibilidade. **Frase central da marca:** "Previsibilidade não é sorte. É sistema."
+- **Vilão:** dependência de indicação e processo comercial quebrado — atendimento lento, zero follow-up, orçamento parado no "vou pensar".
+- **Plano em 3 passos:** (1) diagnóstico do vazamento; (2) implementação do sistema; (3) previsibilidade, com números revisados toda semana.
+- **Cliente ideal (ICP):** clínica independente, média ou grande, com implante como tratamento principal, dono na decisão, equipe de atendimento, volume de contatos e orçamentos parados.
+- **Não é para:** franquias, clínicas de convênio ou populares, nem quem busca milagre.
 - Objetivo da página: levar o visitante a pedir o **diagnóstico gratuito** (formulário).
 - A página evolui em camadas: **dor → solução → oferta**. Cada seção aprofunda a anterior.
 - A **Rise Up é a protagonista**. O **Rise Connect** é uma das soluções dela (pilar de conversão comercial), não o centro da página.
@@ -79,15 +85,18 @@ public/
 ## 5. Linguagem (obrigatório)
 
 **Usar sempre:**
-- "sistema de captação, conversão e retenção"
-- "clínicas acima de R$ 70 mil/mês"
-- "procedimentos de alto valor"
-- "faturamento previsível" / "previsibilidade"
+- "Previsibilidade não é sorte. É sistema."
+- "previsibilidade" / "faturamento previsível"
+- "parar de perder paciente entre o contato e a cadeira"
+- "clínicas independentes de implante"
+- "implante" como tratamento principal; "tratamentos de alto ticket" como guarda-chuva da entrega
+- o vazamento entre contato, atendimento, agendamento e fechamento de orçamento
 
 **Nunca usar:**
 - "atendimento com IA", "atendimento por IA", "robô", "chatbot" como elogio. Fale do **que** fazemos, não de **como** fazemos.
-- Nomes de procedimentos específicos na copy geral (implante, Invisalign, lentes) — exceto nos cases e no exemplo do lead "João".
-- Promessa de número ou prazo ("agenda cheia em X dias"), superlativos e urgência artificial.
+- Captação, tráfego ou anúncios como oferta — não vendemos isso.
+- Promessa de número, paciente, avaliação, faturamento ou prazo ("agenda cheia em X dias"). A garantia é de **entrega e processo**, nunca de resultado.
+- Superlativos e urgência artificial.
 
 **Tom de voz:** direto, consultivo, provocador quando necessário, com autoridade no nicho e orientado a resultado.
 
