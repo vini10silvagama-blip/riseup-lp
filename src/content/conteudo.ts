@@ -58,7 +58,7 @@ export const hero = {
   // O "\n" marca onde o título quebra a linha no computador (no celular ele quebra sozinho)
   titulo: fraseCentral as TituloDestaque,
   subtitulo:
-    'Sua clínica já recebe contatos. O problema é o paciente que se perde entre o contato e a cadeira.',
+    'Sua clínica já recebe contatos, mas o paciente se perde entre o contato e a cadeira. Assumimos esse caminho com você, do primeiro WhatsApp à avaliação confirmada.',
   botaoPrincipal: { texto: 'Quero meu diagnóstico', href: links.diagnostico },
   notaBotao: 'Gratuito e sem compromisso.',
 };
@@ -128,8 +128,8 @@ export const comoFunciona = {
       texto: 'Mostramos onde sua clínica perde paciente, do primeiro contato ao orçamento, e o que corrigir primeiro.',
     },
     {
-      nome: 'Implementação do sistema',
-      texto: 'A gente instala com a sua equipe: resposta rápida, confirmação de avaliação e acompanhamento de cada orçamento.',
+      nome: 'Assumimos o comercial',
+      texto: 'A gente assume o atendimento, a qualificação, o agendamento e o follow-up. Sua equipe cuida de quem sentou na cadeira.',
     },
     {
       nome: 'Previsibilidade',
@@ -139,7 +139,7 @@ export const comoFunciona = {
   // Rise Connect como parte do sistema (faixa escura abaixo dos passos)
   crm: {
     etiqueta: 'Rise Connect',
-    texto: 'Parte do sistema: responde cada contato em minutos e entrega à sua equipe quem está pronto para a avaliação. Segue as regras da sua clínica, o Código de Ética Odontológica do CFO e a LGPD.',
+    texto: 'Quem responde, qualifica, agenda, confirma e faz o follow-up é a Rise Up, com tudo registrado no CRM. Seguimos as regras da sua clínica, o Código de Ética Odontológica do CFO e a LGPD.',
   },
 };
 
@@ -187,7 +187,7 @@ export const faq = {
   perguntas: [
     {
       q: 'Vocês garantem resultado?',
-      a: 'Não garantimos número de pacientes, avaliações ou faturamento. Garantimos entrega e processo: diagnóstico, sistema implementado e números revisados com você toda semana.',
+      a: 'Não garantimos número de pacientes, avaliações ou faturamento. Garantimos a operação: atendimento dentro das regras combinadas, follow-up executado nos orçamentos parados, CRM organizado e resumo semanal para você.',
     },
     {
       q: 'Para quem é?',
@@ -199,7 +199,7 @@ export const faq = {
     },
     {
       q: 'Vou ter que trocar minha equipe?',
-      a: 'Não. O sistema trabalha com a sua equipe: ela recebe os pacientes prontos para a avaliação e foca no que precisa de pessoa.',
+      a: 'Não. A Rise Up assume o comercial digital, do primeiro contato até a cadeira. Sua equipe continua com você e foca no presencial, na avaliação e no fechamento.',
     },
     {
       q: 'Em quanto tempo a clínica fica mais previsível?',
@@ -306,7 +306,7 @@ export const paginaDiagnostico = {
     etapas: [
       { nome: 'Você pede', texto: 'Preenche o formulário curto aqui da página.' },
       { nome: 'Reunião de coleta', texto: 'Levantamos os dados de atendimento, agenda e orçamentos da sua clínica.' },
-      { nome: 'Mapa com a proposta', texto: 'Apresentamos o mapa de vazamentos e a proposta de implementação.' },
+      { nome: 'Mapa com a proposta', texto: 'Apresentamos o mapa de vazamentos e a proposta para assumirmos o comercial da sua clínica.' },
     ],
   },
 
