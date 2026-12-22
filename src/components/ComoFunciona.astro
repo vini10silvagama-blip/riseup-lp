@@ -10,7 +10,8 @@ interface Props {
 }
 const c = Astro.props.conteudo ?? comoFunciona;
 // Tipagem solta: cada bloco extra é opcional no conteúdo
-const { faixa, dashboard, crm } = c as typeof comoFunciona & {
+const { faixa, dashboard, crm, linhaTempo } = c as Omit<typeof comoFunciona, 'linhaTempo' | 'crm'> & {
+  linhaTempo?: { titulo: string; etapas: string[] };
   faixa?: { destaque: string; resto: string };
   dashboard?: { titulo: string; texto: string };
   crm?: { etiqueta: string; texto: string };
@@ -70,6 +71,23 @@ const { faixa, dashboard, crm } = c as typeof comoFunciona & {
       }
     </ol>
 
+    {linhaTempo && (
+    <div class="rounded-card border border-borda bg-branco p-6 md:px-8 md:py-7" data-revelar>
+      <h3 class="font-texto text-[15px] font-semibold text-ciano-escuro">{linhaTempo.titulo}</h3>
+      <!-- Celular: lista vertical com linha à esquerda · Computador: quatro marcos em linha -->
+      <ol class="marcos mt-5 grid gap-4 lg:grid-cols-4 lg:gap-6">
+        {
+          linhaTempo.etapas.map((etapa, i) => (
+            <li class="marco relative flex items-start gap-3 lg:flex-col lg:gap-3">
+              <span class="relative z-[1] flex size-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ciano bg-branco text-sm font-bold text-preto">{i + 1}</span>
+              <p class="pt-1 text-[15px] leading-[1.45] font-semibold text-preto lg:pt-0 lg:text-base">{etapa}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    )}
+
     {crm && (
     <div class:list={['grid gap-4 lg:gap-5', dashboard && 'lg:grid-cols-[1fr_340px]']} data-revelar>
       <div class="flex flex-col gap-4 rounded-card bg-linear-to-br from-preto to-[#1E2020] p-6 text-branco sm:flex-row sm:items-center sm:gap-5 md:px-8">
@@ -87,3 +105,24 @@ const { faixa, dashboard, crm } = c as typeof comoFunciona & {
     )}
   </div>
 </section>
+
+<style>
+  /* Linha que liga os marcos: vertical no celular, horizontal no computador (atrás dos círculos) */
+  .marco:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 15px;
+    width: 2px;
+    height: calc(100% + 16px);
+    background: var(--color-ciano);
+  }
+  @media (min-width: 1024px) {
+    .marco:not(:last-child)::before {
+      top: 15px;
+      left: 16px;
+      width: calc(100% + 24px);
+      height: 2px;
+    }
+  }
+</style>

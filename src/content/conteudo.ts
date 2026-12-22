@@ -3,8 +3,11 @@
 // Para alterar a copy, edite apenas este arquivo. Os componentes em
 // src/components/ só cuidam do layout.
 //
-// Página principal (StoryBrand): hero → problema → guia → plano → sucesso x
-// fracasso → fechamento (leva para /diagnostico) → FAQ.
+// Página principal (StoryBrand): hero → problema → guia (com a história
+// ilustrativa) → cases (desligada até haver case real) → plano → pilares →
+// conta e esforço do dono → sucesso x fracasso → garantia → fechamento
+// (leva para /diagnostico) → FAQ.
+// Oferta atual: Comercial Assumido — assumimos o comercial do contato à cadeira.
 // Página /diagnostico (link da bio): textos em `paginaDiagnostico`, no fim do arquivo.
 // Títulos com palavra em destaque (ciano) usam { antes, destaque, depois }.
 // Textos entre colchetes, como [PRAZO], são placeholders pendentes.
@@ -21,7 +24,7 @@ const fraseCentral = { antes: 'Previsibilidade \nnão é sorte. ', destaque: 'É
 export const site = {
   titulo: 'Rise Up Odonto — Previsibilidade não é sorte. É sistema.',
   descricao:
-    'Ajudamos clínicas independentes de implante a parar de perder paciente entre o contato e a cadeira. Peça seu diagnóstico gratuito.',
+    'Para clínicas independentes de implante que já recebem contatos: assumimos o comercial do contato à cadeira, sem anúncios e sem promessa de número. A entrada é pelo diagnóstico.',
   nomeMarca: 'Rise Up Odonto',
   instagram: '@felipecostainc',
   instagramUrl: 'https://www.instagram.com/felipecostainc/',
@@ -55,12 +58,14 @@ export const cabecalho = {
 // ---------------------------------------------------------------------
 export const hero = {
   etiqueta: 'Para clínicas independentes de implante',
+  // Nome da oferta, em linha discreta acima do título
+  oferta: 'Comercial Assumido · do contato à cadeira',
   // O "\n" marca onde o título quebra a linha no computador (no celular ele quebra sozinho)
   titulo: fraseCentral as TituloDestaque,
   subtitulo:
-    'Sua clínica já recebe contatos, mas o paciente se perde entre o contato e a cadeira. Assumimos esse caminho com você, do primeiro WhatsApp à avaliação confirmada.',
+    'Sua clínica já recebe contatos. O paciente se perde entre o WhatsApp e a cadeira. Nós assumimos esse caminho: atendimento, qualificação, agendamento, confirmação, resgate de faltas e follow-up de orçamentos.',
   botaoPrincipal: { texto: 'Quero meu diagnóstico', href: links.diagnostico },
-  notaBotao: 'Gratuito e sem compromisso.',
+  notaBotao: 'Sem anúncios e sem promessa de número.',
 };
 
 // ---------------------------------------------------------------------
@@ -102,18 +107,67 @@ export const guia = {
   ],
   // Texto do selo circular (decorativo): um anel contínuo que gira devagar
   selo: { anel: 'PREVISIBILIDADE • É SISTEMA • ' },
-  clientesTitulo: 'Clínicas que já trabalham com a gente',
-  // A faixa nunca some. Os logos (até 10) vêm sozinhos da pasta src/assets/clientes/, em ordem
-  // alfabética (SVG ou PNG). O texto alternativo vem do nome do arquivo, sem o número inicial:
-  // "01-clinica-sorriso.svg" → "Clinica Sorriso". Com menos de 6 logos, os marcadores abaixo completam.
-  clientes: [
-    '[LOGO CLIENTE 1]',
-    '[LOGO CLIENTE 2]',
-    '[LOGO CLIENTE 3]',
-    '[LOGO CLIENTE 4]',
-    '[LOGO CLIENTE 5]',
-    '[LOGO CLIENTE 6]',
+  // História ilustrativa (substitui a faixa de clientes: nenhum cliente é citado sem prova).
+  // Não é caso real: nada de nome de clínica, depoimento, logo ou resultado de cliente.
+  historia: {
+    etiqueta: 'História ilustrativa',
+    titulo: 'Uma história típica de clínica de implante',
+    antes:
+      'Ele era bom de implante. Paciente indicava, colega respeitava. Mas todo domingo ele abria a planilha sem saber se o mês ia fechar. Não faltava contato: eram cerca de 180 por mês. O paciente chamava, esperava resposta, avaliava, ouvia o preço e sumia. Tinha orçamento parado havia meses e ninguém ia atrás.',
+    depois:
+      'Quando o comercial foi assumido, cada contato passou a ter próximo passo, cada falta passou a ser resgatada e cada orçamento parado voltou a ser acompanhado. Toda segunda, o dono passou a saber quantas avaliações entram na semana.',
+    nota: 'História ilustrativa com números típicos. O diagnóstico mostra os números reais da sua clínica.',
+  },
+};
+
+// ---------------------------------------------------------------------
+// 3b. Cases (vídeo + prints) — PROVA REAL. Fica DESLIGADA até existir case autorizado.
+//
+// Para ativar quando o Felipe mandar os arquivos:
+//  1. Prints em src/assets/cases/ (PNG/JPG). ANTES de salvar, borrar nomes, telefones, fotos e
+//     qualquer dado de paciente. Nunca publicar dado pessoal ou de saúde.
+//  2. Vídeo: arquivo em public/cases/ (ex.: '/cases/case-1.mp4') ou link de incorporação
+//     (YouTube, Vimeo). Capa opcional em src/assets/cases/.
+//  3. Preencher os campos abaixo com o case real e trocar `publicar` para true.
+// Resultado é fato passado, com contexto. Nunca vira promessa para a próxima clínica.
+// Enquanto `publicar` for false, a seção não aparece no site publicado; no `npm run dev`
+// aparece uma prévia com caixas de exemplo, para conferir o layout.
+// ---------------------------------------------------------------------
+export const cases = {
+  publicar: false,
+  sobretitulo: 'Prova real',
+  titulo: 'Cases',
+  subtitulo: 'O que já aconteceu em clínicas que atendemos, com contexto. Resultado passado não é promessa para a sua clínica.',
+  principal: {
+    titulo: '[TÍTULO DO CASE]',
+    video: {
+      // 'arquivo' (src = caminho em public/) ou 'embed' (src = link de incorporação)
+      tipo: 'arquivo' as 'arquivo' | 'embed',
+      src: '',
+      // nome do arquivo da capa em src/assets/cases/ (sem pasta); vazio = fundo escuro
+      capa: '',
+      proporcao: '16/9' as '16/9' | '9/16',
+      rotulo: 'Assistir ao case',
+      pendente: '[VÍDEO DO CASE]',
+    },
+    campos: [
+      { rotulo: 'Tipo de clínica', valor: '[TIPO DE CLÍNICA]' },
+      // só com autorização da clínica; vazio = o campo some
+      { rotulo: 'Cidade ou região', valor: '[CIDADE/REGIÃO, SE AUTORIZADO]' },
+      { rotulo: 'Problema antes', valor: '[PROBLEMA ANTES]' },
+      { rotulo: 'O que foi assumido', valor: '[O QUE FOI ASSUMIDO]' },
+      { rotulo: 'Prazo', valor: '[PRAZO]' },
+      { rotulo: 'Resultado, com contexto', valor: '[RESULTADO PASSADO COM CONTEXTO]' },
+    ],
+  },
+  printsTitulo: 'Prints da operação',
+  // arquivo = nome em src/assets/cases/; alt descreve o que aparece (já sem dados pessoais)
+  prints: [
+    { arquivo: '', alt: '', legenda: 'Orçamento parado retomado', pendente: '[PRINT DE CONVERSA – dados borrados]' },
+    { arquivo: '', alt: '', legenda: 'Falta resgatada no mesmo dia', pendente: '[PRINT DE AGENDA – dados borrados]' },
+    { arquivo: '', alt: '', legenda: 'Resumo de segunda-feira', pendente: '[PRINT DO RESUMO SEMANAL – dados borrados]' },
   ],
+  avisoPrevia: 'Prévia: esta seção só aparece no modo de desenvolvimento até haver case real autorizado.',
 };
 
 // ---------------------------------------------------------------------
@@ -125,22 +179,108 @@ export const comoFunciona = {
   etapas: [
     {
       nome: 'Diagnóstico do vazamento',
-      texto: 'Mostramos onde sua clínica perde paciente, do primeiro contato ao orçamento, e o que corrigir primeiro.',
+      texto: 'Mostramos onde sua clínica perde paciente, do primeiro contato ao orçamento, e qual vazamento corrigir primeiro.',
     },
     {
-      nome: 'Assumimos o comercial',
-      texto: 'A gente assume o atendimento, a qualificação, o agendamento e o follow-up. Sua equipe cuida de quem sentou na cadeira.',
+      nome: 'Comercial Assumido',
+      texto: 'Assumimos o caminho do contato à cadeira: atendimento, qualificação, agendamento, confirmação, resgate de faltas e follow-up de orçamentos parados. Sua equipe cuida do presencial, da avaliação e do fechamento.',
     },
     {
       nome: 'Previsibilidade',
-      texto: 'Revisamos os números com você toda semana e ajustamos o que ainda vaza.',
+      texto: 'Toda segunda você recebe o resumo da semana. Revisamos os números com você e ajustamos o que ainda vaza.',
     },
   ],
+  // Tempo até o primeiro sinal (linha do tempo abaixo dos passos)
+  linhaTempo: {
+    titulo: 'Tempo até o primeiro sinal',
+    etapas: [
+      'Diagnóstico e mapa de vazamentos',
+      'Operação essencial no ar em até 7 dias',
+      'Primeiro resumo na primeira segunda-feira',
+      'Revisão do ponto de equilíbrio em 90 dias',
+    ],
+  },
   // Rise Connect como parte do sistema (faixa escura abaixo dos passos)
   crm: {
     etiqueta: 'Rise Connect',
-    texto: 'Quem responde, qualifica, agenda, confirma e faz o follow-up é a Rise Up, com tudo registrado no CRM. Seguimos as regras da sua clínica, o Código de Ética Odontológica do CFO e a LGPD.',
+    texto: 'Quem responde, qualifica, agenda, confirma e faz o follow-up é a Rise Up, com tudo registrado no CRM. Sua equipe registra só o resultado presencial. Seguimos as regras da sua clínica, o Código de Ética Odontológica do CFO e a LGPD.',
   },
+};
+
+// ---------------------------------------------------------------------
+// 4a. Pilares do Comercial Assumido
+// ---------------------------------------------------------------------
+export const pilares = {
+  sobretitulo: 'Os pilares',
+  titulo: { antes: 'O que o ', destaque: 'Comercial Assumido', depois: ' segura' } as TituloDestaque,
+  rotuloPilar: 'Pilar',
+  itens: [
+    {
+      nome: 'Atendimento',
+      icone: 'mensagem',
+      frase: 'Paciente que espera, chama outra clínica.',
+      texto: 'Resposta rápida e qualificação no WhatsApp, dentro das regras da clínica, para o contato não esfriar.',
+      caixa: 'Quem chamou hoje recebe próximo passo hoje.',
+    },
+    {
+      nome: 'Agenda',
+      icone: 'calendario',
+      frase: 'Avaliação marcada não é avaliação realizada.',
+      texto: 'Confirmação, lembrete e resgate de falta para a cadeira não ficar vazia por esquecimento.',
+      caixa: 'Falta não vira buraco. Vira reagendamento.',
+    },
+    {
+      nome: 'Follow-up',
+      icone: 'conversao',
+      frase: 'Orçamento parado não é orçamento perdido.',
+      texto: 'Acompanhamento de quem disse “vou pensar” e reativação da base antiga, com registro no CRM.',
+      caixa: 'Nenhum orçamento fica esquecido na gaveta.',
+    },
+  ],
+  fechamento: { antes: 'Três pilares, um caminho só: ', destaque: 'do contato à cadeira.' } as TituloDestaque,
+};
+
+// ---------------------------------------------------------------------
+// 4b. Viabilidade (sem publicar preço) e esforço do dono
+// ---------------------------------------------------------------------
+export const viabilidade = {
+  conta: {
+    sobretitulo: 'Viabilidade',
+    titulo: 'A conta é simples',
+    texto:
+      'Um CRC interno custa salário, encargos, férias, treinamento, rotatividade e só trabalha no horário dele. O Comercial Assumido opera o caminho inteiro, com processo, registro e resumo semanal. Na proposta, comparamos o investimento com o custo da sua estrutura atual, com o valor parado nos seus orçamentos e com a margem de um implante adicional por mês.',
+    nota: 'É uma conta com os números da sua clínica, não uma promessa de resultado.',
+  },
+  esforco: {
+    titulo: 'Você não troca de número, não troca de equipe e não vira gestor de CRM.',
+    texto:
+      'Trabalhamos no WhatsApp oficial da clínica. Sua secretária continua cuidando de quem está na recepção e registra o resultado presencial. Você recebe o resumo semanal e decide só as exceções.',
+  },
+};
+
+// ---------------------------------------------------------------------
+// 4c. Garantia — de operação e de processo, nunca de pacientes ou faturamento
+// ---------------------------------------------------------------------
+export const garantia = {
+  sobretitulo: 'Garantia',
+  titulo: { antes: 'Garantia de operação, ', destaque: 'não promessa de milagre.' } as TituloDestaque,
+  subtitulo: 'Não garantimos número de pacientes, avaliações ou faturamento. Garantimos o que depende da gente.',
+  itens: [
+    {
+      nome: 'No ar em até 7 dias',
+      texto:
+        'Operação essencial no ar em até 7 dias após briefing, acessos e regras aprovadas, nas primeiras clínicas. Se faltar algo por nossa responsabilidade, você não paga a mensalidade até ficar pronto.',
+    },
+    {
+      nome: 'Ponto de equilíbrio em 90 dias',
+      texto:
+        'Se o faturamento rastreado no CRM que passou pela operação não cobrir o valor pago à Rise Up, continuamos operando sem mensalidade até cobrir, respeitadas as condições combinadas de volume, registro no CRM e manutenção das condições comerciais da clínica.',
+    },
+    {
+      nome: 'Rotina cumprida',
+      texto: 'Todo contato respondido dentro das regras combinadas, todo orçamento parado acompanhado e resumo semanal entregue.',
+    },
+  ],
 };
 
 // ---------------------------------------------------------------------
@@ -187,23 +327,23 @@ export const faq = {
   perguntas: [
     {
       q: 'Vocês garantem resultado?',
-      a: 'Não garantimos número de pacientes, avaliações ou faturamento. Garantimos a operação: atendimento dentro das regras combinadas, follow-up executado nos orçamentos parados, CRM organizado e resumo semanal para você.',
+      a: 'Não garantimos número de pacientes, avaliações, fechamentos ou faturamento. Garantimos a operação: a operação essencial no ar em até 7 dias após briefing, acessos e regras aprovadas, nas primeiras clínicas (se atrasar por nossa responsabilidade, você não paga a mensalidade até ficar pronto), todo contato respondido dentro das regras combinadas, todo orçamento parado acompanhado e resumo semanal entregue. Em 90 dias, revisamos o ponto de equilíbrio: se o faturamento rastreado no CRM que passou pela operação não cobrir o valor pago à Rise Up, seguimos operando sem mensalidade até cobrir, nas condições combinadas.',
     },
     {
       q: 'Para quem é?',
-      a: 'Clínicas independentes, de porte médio ou grande, com implante como tratamento principal, equipe de atendimento e um dono que quer vender mais implantes. Atender convênio não impede: o sistema converte em implantes particulares os contatos que já chegam. Só não atendemos franquias.',
+      a: 'Clínicas independentes, de porte médio ou grande, com implante como tratamento principal, equipe de atendimento e um dono que quer vender mais implantes. Atender convênio não exclui: o que importa é você querer vender mais implantes particulares para quem já chega. Só não atendemos franquias.',
     },
     {
       q: 'Vocês fazem anúncios?',
-      a: 'Não. Sua clínica já recebe contatos. Nosso trabalho é parar de perder os que já chegam.',
+      a: 'Não. Nem anúncios, nem captação, nem redes sociais. Sua clínica já recebe contatos: o Comercial Assumido cuida do que acontece depois que o paciente chama, até ele sentar na cadeira.',
     },
     {
       q: 'Vou ter que trocar minha equipe?',
-      a: 'Não. A Rise Up assume o comercial digital, do primeiro contato até a cadeira. Sua equipe continua com você e foca no presencial, na avaliação e no fechamento.',
+      a: 'Não. Trabalhamos no WhatsApp oficial da clínica e assumimos o caminho do contato à cadeira. Sua equipe continua com você: cuida da recepção, da avaliação, das condições de pagamento e do fechamento, e registra o resultado presencial no CRM.',
     },
     {
       q: 'Em quanto tempo a clínica fica mais previsível?',
-      a: 'Depende do ponto de partida da clínica. Os números são revisados com você toda semana, então você acompanha a evolução desde o início.',
+      a: 'Não existe prazo fixo, porque depende do ponto de partida da clínica. O caminho é este: diagnóstico e mapa de vazamentos, operação essencial no ar em até 7 dias, primeiro resumo na primeira segunda-feira e revisão do ponto de equilíbrio em 90 dias. Você acompanha os números desde a primeira semana.',
     },
   ],
 };
@@ -225,7 +365,7 @@ export const paginaDiagnostico = {
   seo: {
     titulo: 'Diagnóstico de vazamentos — Rise Up Odonto',
     descricao:
-      'Descubra onde sua clínica de implante perde paciente entre o contato e a cadeira. Em uma reunião, mapeamos o seu funil. Gratuito e sem compromisso.',
+      'Para clínicas independentes de implante que já recebem contatos: descubra onde o paciente se perde entre o contato e a cadeira. O diagnóstico é a entrada do Comercial Assumido da Rise Up.',
   },
 
   // 1. Topo simples: só logo e botão
@@ -241,7 +381,8 @@ export const paginaDiagnostico = {
       antes: 'Descubra onde sua clínica perde paciente ',
       destaque: 'entre o contato e a cadeira.',
     } as TituloDestaque,
-    subtitulo: 'Em uma reunião, mapeamos seu funil do contato ao orçamento e identificamos os pontos de vazamento.',
+    subtitulo:
+      'Sua clínica já recebe contatos. Nós assumimos o comercial do contato à cadeira, sem anúncios e sem promessa de número, e tudo começa aqui: uma reunião para mapear onde o paciente se perde.',
     botaoPrincipal: { texto: 'Quero meu diagnóstico', href: irParaFormulario },
     notaBotao: 'Gratuito e sem compromisso.',
   },
@@ -294,7 +435,7 @@ export const paginaDiagnostico = {
     ],
     manifesto: {
       antes: 'Exemplos ilustrativos. Não prometemos número de pacientes, avaliações ou faturamento. ',
-      destaque: 'Você sai da reunião sabendo onde perde e o que corrigir primeiro.',
+      destaque: 'O mapa é apresentado na reunião, junto com a proposta.',
     } as TituloDestaque,
     botao: { texto: 'Quero meu mapa de vazamentos', href: irParaFormulario },
   },
@@ -306,7 +447,7 @@ export const paginaDiagnostico = {
     etapas: [
       { nome: 'Você pede', texto: 'Preenche o formulário curto aqui da página.' },
       { nome: 'Reunião de coleta', texto: 'Levantamos os dados de atendimento, agenda e orçamentos da sua clínica.' },
-      { nome: 'Mapa com a proposta', texto: 'Apresentamos o mapa de vazamentos e a proposta para assumirmos o comercial da sua clínica.' },
+      { nome: 'Reunião de apresentação', texto: 'Apresentamos o mapa de vazamentos e a proposta do Comercial Assumido para a sua clínica.' },
     ],
   },
 
@@ -337,7 +478,8 @@ export const paginaDiagnostico = {
   formulario: {
     sobretitulo: 'Diagnóstico',
     titulo: 'Peça seu diagnóstico',
-    texto: 'Preencha em 2 etapas. Ao concluir, você recebe os próximos passos para agendar a reunião.',
+    texto:
+      'Você sai sabendo onde perde paciente, qual vazamento corrigir primeiro e se o Comercial Assumido faz sentido para a sua clínica. Preencha em 2 etapas e receba os próximos passos para agendar a reunião.',
   analisamosTitulo: 'O que analisamos',
   analisamos: [
     'Tempo de resposta aos contatos',

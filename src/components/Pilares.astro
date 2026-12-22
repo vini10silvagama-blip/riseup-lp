@@ -1,68 +1,48 @@
 ---
-// 4. Pilares — âncora "Soluções" (SOLUÇÃO)
+// 4a. Pilares do Comercial Assumido: selo "Pilar N" ligado por uma linha (horizontal no computador,
+// vertical à esquerda no celular), ícone, nome, frase forte, explicação e caixa de destaque.
 import { pilares } from '../content/conteudo';
 import Cabecalho from './ui/Cabecalho.astro';
+import Destaque from './ui/Destaque.astro';
 import Icone from './ui/Icone.astro';
-import Tag from './ui/Tag.astro';
 ---
 
-<section id="solucoes" class="secao bg-cinza-claro" aria-labelledby="titulo-solucoes">
+<section id="pilares" class="secao bg-cinza-claro" aria-labelledby="titulo-pilares">
   <div class="container-lp flex flex-col gap-12 md:gap-14">
-    <Cabecalho id="titulo-solucoes" icone="pilar" sobretitulo={pilares.sobretitulo} titulo={pilares.titulo} subtitulo={pilares.subtitulo} />
+    <Cabecalho id="titulo-pilares" icone="pilar" sobretitulo={pilares.sobretitulo} titulo={pilares.titulo} />
 
-    <!-- Etiquetas "Pilar N" na borda de cima dos cards, ligadas por uma linha
-         (horizontal no computador, vertical à esquerda no celular) -->
-    <ul class="pilares relative grid gap-9 pt-4 pl-7 sm:grid-cols-2 sm:gap-x-4 lg:grid-cols-4 lg:gap-5 lg:pl-0" data-revelar-filhos>
+    <ul class="pilares relative grid gap-9 pt-4 pl-7 lg:grid-cols-3 lg:gap-5 lg:pl-0" data-revelar-filhos>
       {
         pilares.itens.map((pilar, i) => (
-          <li
-            class:list={[
-              'pilar card-hover relative flex flex-col gap-4 rounded-card border-2 bg-branco p-6 pt-8 md:p-7 md:pt-9',
-              pilar.destaque ? 'brilho border-ciano' : 'border-transparent',
-            ]}
-          >
+          <li class="pilar card-hover relative flex flex-col gap-4 rounded-card border-2 border-transparent bg-branco p-6 pt-8 md:p-7 md:pt-9">
             <span class="absolute -top-4 left-5 z-[2] rounded-pilula bg-ciano px-3.5 py-1.5 text-[13px] font-bold md:left-6">
               {pilares.rotuloPilar} {i + 1}
             </span>
-            <span class="flex size-[52px] items-center justify-center rounded-[14px] bg-ciano-suave text-ciano-escuro">
-              <Icone nome={pilar.icone as 'estrela'} class="size-[26px]" />
-            </span>
-            <h3 class="font-texto text-sm font-bold tracking-[0.06em] text-ciano-escuro uppercase">{pilar.nome}</h3>
-            <p class="font-titulo text-xl leading-[1.35] font-medium">{pilar.frase}</p>
-
-            {pilar.destaque && (
-              <div class="flex flex-col gap-1.5 rounded-xl bg-ciano-suave p-3">
-                <a
-                  href={pilar.destaque.href}
-                  class="group inline-flex min-h-9 items-center gap-1.5 self-start rounded-pilula bg-ciano px-3.5 text-[13px] font-bold text-preto transition-shadow hover:shadow-[var(--shadow-brilho-forte)]"
-                >
-                  {pilar.destaque.botao}
-                  <Icone nome="seta" class="size-4 transition-transform group-hover:translate-x-0.5" espessura={2.2} />
-                </a>
-                <p class="text-xs leading-[1.4] text-cinza-texto">{pilar.destaque.texto}</p>
-              </div>
-            )}
-
-            <ul class="flex flex-wrap gap-1.5" aria-label="Serviços">
-              {pilar.tags.map((tag) => (
-                <li>
-                  <Tag>{tag}</Tag>
-                </li>
-              ))}
-            </ul>
-
-            <p class="mt-auto rounded-xl bg-preto p-4 text-sm leading-[1.45] text-branco">
-              <strong class="text-ciano">{pilares.rotuloPrevisibilidade}</strong> {pilar.previsibilidade}
+            <div class="flex items-center gap-3">
+              <span class="flex size-[52px] shrink-0 items-center justify-center rounded-[14px] bg-ciano-suave text-ciano-escuro" aria-hidden="true">
+                <Icone nome={pilar.icone as 'mensagem'} class="size-[26px]" />
+              </span>
+              <h3 class="font-texto text-sm font-bold tracking-[0.06em] text-ciano-escuro uppercase">{pilar.nome}</h3>
+            </div>
+            <p class="font-titulo text-xl leading-[1.35] font-medium md:text-[22px]">{pilar.frase}</p>
+            <p class="text-[15px] leading-normal text-cinza-texto md:text-base">{pilar.texto}</p>
+            <p class="mt-auto flex gap-2.5 rounded-xl bg-preto p-4 text-[15px] leading-[1.45] font-semibold text-branco">
+              <Icone nome="check" class="mt-0.5 size-[18px] shrink-0 text-ciano" espessura={2.4} />
+              {pilar.caixa}
             </p>
           </li>
         ))
       }
     </ul>
+
+    <p class="text-center font-titulo text-2xl leading-[1.3] font-medium text-balance md:text-[32px]" data-revelar>
+      <Destaque texto={pilares.fechamento} cor="text-ciano-escuro" />
+    </p>
   </div>
 </section>
 
 <style>
-  /* Linha que liga as etiquetas: vertical à esquerda no celular */
+  /* Linha de progresso que liga os selos: vertical à esquerda no celular */
   .pilares::before {
     content: '';
     position: absolute;
@@ -75,7 +55,7 @@ import Tag from './ui/Tag.astro';
     background: linear-gradient(to bottom, var(--color-ciano), var(--color-ciano-escuro));
     transform-origin: top;
   }
-  /* Ponto na linha na altura de cada etiqueta */
+  /* Ponto na linha na altura de cada selo */
   .pilar::before {
     content: '';
     position: absolute;
@@ -87,16 +67,12 @@ import Tag from './ui/Tag.astro';
     background: var(--color-ciano);
     box-shadow: 0 0 0 4px var(--color-cinza-claro);
   }
-  @media (min-width: 640px) {
-    .pilares::before,
+  /* Computador: linha horizontal atravessando os 3 cards na altura dos selos */
+  @media (min-width: 1024px) {
     .pilar::before {
       display: none;
     }
-  }
-  /* Computador: linha horizontal atravessando os 4 cards na altura das etiquetas */
-  @media (min-width: 1024px) {
     .pilares::before {
-      display: block;
       left: 0;
       right: 0;
       top: 15px;
@@ -104,7 +80,6 @@ import Tag from './ui/Tag.astro';
       width: auto;
       height: 2px;
       background: linear-gradient(to right, var(--color-ciano), var(--color-ciano-escuro));
-      box-shadow: 0 0 12px rgba(41, 217, 213, 0.5);
       transform-origin: left;
     }
   }

@@ -1,12 +1,18 @@
 ---
-// Roteiro StoryBrand: hero → problema → guia → plano → sucesso x fracasso → fechamento → FAQ
+// Roteiro StoryBrand: hero → problema → guia (com história ilustrativa) → cases (desligada até haver case real)
+// → plano → pilares → conta e esforço do dono
+// → sucesso x fracasso → garantia → fechamento → FAQ
 // O formulário de diagnóstico fica só na página /diagnostico; o fechamento leva para lá.
 import Base from '../layouts/Base.astro';
 import Topo from '../components/Topo.astro';
 import Hero from '../components/Hero.astro';
 import Problema from '../components/Problema.astro';
 import Guia from '../components/Guia.astro';
+import Cases from '../components/Cases.astro';
+import Pilares from '../components/Pilares.astro';
 import ComoFunciona from '../components/ComoFunciona.astro';
+import Viabilidade from '../components/Viabilidade.astro';
+import Garantia from '../components/Garantia.astro';
 import ParaQuem from '../components/ParaQuem.astro';
 import Fechamento from '../components/Fechamento.astro';
 import Faq from '../components/Faq.astro';
@@ -20,9 +26,13 @@ import { fechamento } from '../content/conteudo';
     <Hero />
     <Problema />
     <Guia />
+    <Cases />
     <ComoFunciona />
+    <Pilares />
+    <Viabilidade />
     <ParaQuem />
-    <Fechamento conteudo={fechamento} espacoTopo />
+    <Garantia />
+    <Fechamento conteudo={fechamento} />
     <Faq />
   </main>
   <Rodape />

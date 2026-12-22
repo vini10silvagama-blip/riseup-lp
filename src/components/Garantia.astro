@@ -1,0 +1,27 @@
+---
+// 4c. Garantia de operação e processo (nunca de pacientes ou faturamento)
+import { garantia } from '../content/conteudo';
+import Cabecalho from './ui/Cabecalho.astro';
+import Icone from './ui/Icone.astro';
+---
+
+<section id="garantia" class="secao bg-branco" aria-labelledby="titulo-garantia">
+  <div class="container-lp flex flex-col gap-10 md:gap-12">
+    <Cabecalho id="titulo-garantia" icone="escudo" sobretitulo={garantia.sobretitulo} titulo={garantia.titulo} subtitulo={garantia.subtitulo} />
+    <ul class="grid gap-4 lg:grid-cols-3 lg:gap-5" data-revelar-filhos>
+      {
+        garantia.itens.map((item) => (
+          <li class="card-hover flex flex-col gap-3 rounded-card bg-cinza-claro p-6 md:p-7">
+            <div class="flex items-center gap-3">
+              <span class="flex size-[38px] shrink-0 items-center justify-center rounded-full bg-ciano" aria-hidden="true">
+                <Icone nome="check" class="size-5" espessura={2.4} />
+              </span>
+              <h3 class="text-xl">{item.nome}</h3>
+            </div>
+            <p class="text-[15px] leading-normal md:text-base">{item.texto}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

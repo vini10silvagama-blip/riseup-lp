@@ -6,7 +6,7 @@ import Icone from './ui/Icone.astro';
 
 // Conteúdo opcional: sem a prop, usa o texto da página principal
 interface Props {
-  conteudo?: typeof hero;
+  conteudo?: Omit<typeof hero, 'oferta'> & { oferta?: string };
 }
 const c = Astro.props.conteudo ?? hero;
 // Título: o "\n" do conteúdo vira quebra de linha só no computador
@@ -41,7 +41,11 @@ const linhasTitulo = c.titulo.antes.split('\n');
         </span>
         {c.etiqueta}
       </p>
-      <h1 id="titulo-hero" class="mt-7 text-[38px] leading-[1.1] tracking-[-0.03em] text-balance md:text-[56px] lg:text-[68px]">
+      {c.oferta && <p class="mt-6 text-[13px] leading-snug font-bold tracking-[0.08em] text-ciano-escuro uppercase md:text-sm">
+        {/* No celular, cada parte da oferta fica numa linha; o ponto separador só aparece a partir de 640px */}
+        {c.oferta.split(' · ').map((parte, i) => (<>{i > 0 && <span class="hidden sm:inline" aria-hidden="true"> · </span>}<span class="block sm:inline">{parte}</span></>))}
+      </p>}
+      <h1 id="titulo-hero" class:list={[c.oferta ? 'mt-3' : 'mt-7', 'text-[38px] leading-[1.1] tracking-[-0.03em] text-balance md:text-[56px] lg:text-[68px]']}>
         {
           linhasTitulo.map((linha, i) => (
             <>

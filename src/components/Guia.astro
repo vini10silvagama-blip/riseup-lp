@@ -1,5 +1,5 @@
 ---
-// 3. Guia — empatia e autoridade: quem está com o dono da clínica (fotos e nomes dos sócios + clientes)
+// 3. Guia — empatia e autoridade: quem está com o dono da clínica (fotos e nomes dos sócios + história ilustrativa)
 import { guia } from '../content/conteudo';
 import Divisor from './ui/Divisor.astro';
 import Icone from './ui/Icone.astro';
@@ -71,26 +71,7 @@ const anelDoSelo = guia.selo.anel.replace(/ +$/, String.fromCharCode(160));
 // "R$" e números nunca ficam sozinhos no fim da linha ("R$ 115", "3 meses")
 const semQuebraNoValor = (texto: string) => texto.replace(/(R\$|\d) /g, '$1 ');
 
-// Logos de clientes: os arquivos ficam em src/assets/clientes/ (SVG ou PNG, até 10). No build, a
-// integração integracoes/recortar-logos.mjs tira a margem branca/transparente de cada um e salva em
-// src/assets/clientes-recortados/, que é lida aqui em ordem alfabética do nome do arquivo e otimizada
-// pelo componente de imagem do Astro. O texto alternativo
-// vem do nome, sem o número inicial e com hífens virando espaços: "01-clinica-sorriso.png" → "Clinica Sorriso";
-// nomes com maiúsculas/acentos ficam como estão ("04-Ateliê Miraz.png" → "Ateliê Miraz").
-const arquivosLogos: Arquivos = import.meta.glob('../assets/clientes-recortados/*.{svg,png,SVG,PNG}', { eager: true });
-const logos = Object.entries(arquivosLogos)
-  .sort(([a], [b]) => a.localeCompare(b, 'pt-BR', { numeric: true }))
-  .slice(0, 10)
-  .map(([caminho, modulo]) => {
-    const nome = decodeURIComponent(nomeDoArquivo(caminho))
-      .replace(/^\d+[\s._-]*/, '')
-      .replace(/[-_]+/g, ' ')
-      .trim();
-    const alt = nome === nome.toLowerCase() ? nome.replace(/(^|\s)\S/g, (l) => l.toUpperCase()) : nome;
-    return { imagem: modulo.default, alt };
-  });
-// Posições do carrossel: os logos reais primeiro; com menos de 6, os marcadores completam
-const posicoes = Array.from({ length: Math.max(guia.clientes.length, logos.length) }, (_, i) => logos[i] ?? guia.clientes[i]);
+const { historia } = guia;
 ---
 
 <section id="sobre" class="secao relative isolate overflow-x-clip bg-branco" aria-labelledby="titulo-guia">
@@ -206,45 +187,19 @@ const posicoes = Array.from({ length: Math.max(guia.clientes.length, logos.lengt
       </div>
     </div>
 
-    <!-- Logos de clientes em carrossel contínuo (decorativo). Pausa com o mouse por cima, enquanto o
-         usuário segura o clique/toque e com foco pelo teclado. Cada posição mostra o logo real de
-         src/assets/clientes/ (em cinza) ou, sem arquivo, o marcador provisório. -->
-    <div class="mt-16 md:mt-20" data-revelar>
-      <p class="mb-5 text-[15px] font-semibold text-preto">{guia.clientesTitulo}</p>
-      <!-- tabindex: pelo teclado, o foco na faixa também pausa (e permite rolar com animações reduzidas) -->
-      <div class="faixa-logos" style={`--quantidade: ${posicoes.length}`} tabindex="0" role="region" aria-label={guia.clientesTitulo}>
-        <div class="trilho-logos flex w-max">
-          {
-            [0, 1].map((copia) => (
-              <ul class:list={['lista-logos flex', copia === 1 && 'copia-logos']} aria-hidden={copia === 1 ? 'true' : undefined}>
-                {posicoes.map((posicao) =>
-                  typeof posicao === 'string' ? (
-                    <li class="logo-cliente caixa-logo flex shrink-0 items-center justify-center rounded-2xl border-[1.5px] border-dashed border-[#C9D3D3] bg-branco px-2 text-center text-xs text-cinza-texto">
-                      {posicao}
-                    </li>
-                  ) : (
-                    <li class="caixa-logo flex shrink-0 items-center justify-center rounded-2xl border border-borda bg-branco px-4">
-                      <!-- PNG vira WebP em 2 tamanhos (tela comum e retina); SVG é usado como está.
-                           Carregamento imediato: dentro da faixa com overflow escondido, o "lazy" só baixaria
-                           o logo quando ele já estivesse entrando (aparecendo em branco por um instante) -->
-                      <Image
-                        src={posicao.imagem}
-                        alt={copia === 1 ? '' : posicao.alt}
-                        {...(posicao.imagem.format === 'svg' ? {} : { widths: [176, 352], sizes: '176px' })}
-                        loading="eager"
-                        decoding="async"
-                        draggable="false"
-                        class="logo-real h-auto max-h-14 w-auto max-w-[min(176px,100%)] object-contain"
-                      />
-                    </li>
-                  ),
-                )}
-              </ul>
-            ))
-          }
-        </div>
+    <!-- História ilustrativa (no lugar da faixa de clientes): nenhum cliente é sugerido sem prova -->
+    <article class="mt-16 rounded-card bg-cinza-claro p-6 md:mt-20 md:p-10" aria-labelledby="titulo-historia" data-revelar>
+      <p class="inline-flex rounded-pilula border border-ciano-escuro/40 bg-branco px-3 py-1 text-[13px] font-semibold text-ciano-escuro">{historia.etiqueta}</p>
+      <h3 id="titulo-historia" class="mt-4 text-[24px] leading-[1.2] tracking-[-0.01em] md:text-[30px]">{historia.titulo}</h3>
+      <div class="mt-5 grid gap-5 md:grid-cols-2 md:gap-8">
+        <p class="text-base leading-[1.6] text-cinza-texto md:text-[17px]">{semQuebraNoValor(historia.antes)}</p>
+        <p class="border-l-2 border-ciano pl-4 text-base leading-[1.6] text-preto md:pl-6 md:text-[17px]">{historia.depois}</p>
       </div>
-    </div>
+      <p class="mt-6 flex items-start gap-2 text-sm leading-[1.5] font-semibold text-cinza-texto">
+        <Icone nome="lupa" class="mt-px size-[18px] shrink-0 text-ciano-escuro" />
+        {historia.nota}
+      </p>
+    </article>
   </div>
 </section>
 
@@ -301,86 +256,6 @@ const posicoes = Array.from({ length: Math.max(guia.clientes.length, logos.lengt
     }
   }
 
-  /* Carrossel de logos: 1 caixa e meia visível no celular, 4 no computador; bordas esmaecidas */
-  .faixa-logos {
-    --vao: 20px;
-    --visiveis: 1.5;
-    --vaos-visiveis: 1;
-    container-type: inline-size;
-    overflow: hidden;
-    border-radius: 16px;
-    mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
-    /* segurar o clique/toque pausa: sem selecionar texto nem abrir o menu de imagem */
-    user-select: none;
-    -webkit-touch-callout: none;
-  }
-  @media (min-width: 1024px) {
-    .faixa-logos {
-      --visiveis: 4;
-      --vaos-visiveis: 3;
-    }
-  }
-  .lista-logos {
-    gap: var(--vao);
-    /* o espaço depois do último logo faz as duas cópias terem a mesma largura: o loop não salta */
-    padding-right: var(--vao);
-  }
-  .caixa-logo {
-    width: calc((100cqi - var(--vaos-visiveis) * var(--vao)) / var(--visiveis));
-    height: 104px;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .trilho-logos {
-      /* cerca de 5s por logo, velocidade constante */
-      animation: faixa calc(var(--quantidade) * 5s) linear infinite;
-    }
-    .faixa-logos:hover .trilho-logos,
-    .faixa-logos:focus-visible .trilho-logos,
-    :global(.faixa-pausada) .trilho-logos {
-      animation-play-state: paused;
-    }
-    @keyframes faixa {
-      to {
-        transform: translateX(-50%);
-      }
-    }
-  }
-  /* Animações reduzidas: nada se move; a faixa rola na horizontal manualmente */
-  @media (prefers-reduced-motion: reduce) {
-    .faixa-logos {
-      overflow-x: auto;
-      mask-image: none;
-    }
-    .copia-logos {
-      display: none;
-    }
-  }
-
-  /* Marcadores provisórios em cinza e 60% de opacidade; cor e opacidade total no hover */
-  .logo-cliente {
-    filter: grayscale(1);
-    opacity: 0.6;
-    transition:
-      filter 0.3s ease,
-      opacity 0.3s ease;
-  }
-  /* Logos reais: escala de cinza com um pouco mais de contraste, sem opacidade reduzida.
-     O multiply funde o fundo branco dos PNG com o fundo branco da caixa. */
-  .logo-real {
-    filter: grayscale(1) contrast(1.15);
-    mix-blend-mode: multiply;
-    transition: filter 0.3s ease;
-  }
-  @media (hover: hover) {
-    .logo-cliente:hover {
-      filter: none;
-      opacity: 1;
-    }
-    .caixa-logo:hover .logo-real {
-      filter: none;
-    }
-  }
-
   /* Hover nas fotos e no selo (só com mouse): crescem um pouco; o cartão em hover sobe acima do outro */
   .cartao-socio,
   .foto-socio,
@@ -412,13 +287,3 @@ const posicoes = Array.from({ length: Math.max(guia.clientes.length, logos.lengt
   }
 </style>
 
-<script>
-  // Faixa de logos: pausa enquanto o usuário segura o clique ou o toque em qualquer ponto
-  const faixa = document.querySelector('.faixa-logos');
-  if (faixa) {
-    faixa.addEventListener('pointerdown', () => faixa.classList.add('faixa-pausada'));
-    for (const evento of ['pointerup', 'pointercancel', 'pointerleave']) {
-      faixa.addEventListener(evento, () => faixa.classList.remove('faixa-pausada'));
-    }
-  }
-</script>
